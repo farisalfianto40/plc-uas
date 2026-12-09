@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAS - XI Teknik Mekatronika SMK SMTI Yogyakarta</title>
+
+    <!-- Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      body {
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+
+      @keyframes pulse-bright {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.03);
+        }
+      }
+      .animate-pulse-bright {
+        animation: pulse-bright 1.8s infinite ease-in-out;
+      }
+
+      @keyframes blink-red {
+        0%,
+        100% {
+          opacity: 1;
+          filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.9));
+        }
+        50% {
+          opacity: 0.4;
+          filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.2));
+        }
+      }
+      .animate-blink-red {
+        animation: blink-red 1s infinite;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between"
+  >
+    <!-- HEADER / NAVIGATION BAR -->
+    <header
+      class="bg-blue-600 text-white sticky top-0 z-50 border-b border-blue-700 shadow-md"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center font-black text-lg shadow-md shrink-0"
+          >
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div>
+            <h1
+              class="text-sm sm:text-base font-black text-white leading-tight mt-0.5"
+            >
+              UAS - XI Teknik Mekatronika SMK SMTI Yogyakarta
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP PROGRESS BAR -->
+      <div class="w-full bg-blue-900/40 h-1.5">
+        <div
+          id="exam-progress-bar"
+          class="bg-sky-300 h-full w-0 transition-all duration-300"
+        ></div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main
+      class="max-w-6xl mx-auto w-full p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5"
+    >
+      <!-- LEFT / MAIN QUESTION CARD PANEL -->
+      <section class="lg:col-span-8 space-y-4">
+        <div
+          id="question-card"
+          class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 relative"
+        >
+          <!-- QUESTION HEADER BADGE -->
+          <div
+            class="flex items-center justify-between border-b border-slate-100 pb-3"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                id="q-number-badge"
+                class="bg-blue-600 text-white text-xs font-normal px-3 py-1 rounded-lg"
+              >
+                Soal #1
+              </span>
+              <span
+                id="q-type-badge"
+                class="bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md"
+              >
+                Bagian I: Pilihan Ganda
+              </span>
+            </div>
+            <span class="text-xs text-slate-400 font-medium font-mono"
+              >Total 24 Soal</span
+            >
+          </div>
+
+          <!-- DYNAMIC VISUAL/ANIMATION CONTAINER -->
+          <div id="visual-container" class="hidden"></div>
+
+          <!-- QUESTION TEXT -->
+          <h2
+            id="q-text"
+            class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"
+          >
+            Memuat Modul Soal...
+          </h2>
+
+          <!-- OPTIONS / INPUT CONTAINER -->
+          <div id="options-container" class="space-y-2.5 pt-2">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- EXPLANATION / PEMBAHASAN ACCORDION -->
+          <div
+            id="explanation-box"
+            class="hidden bg-blue-50 border-l-4 border-blue-600 p-3.5 rounded-r-xl space-y-1.5 transition-all"
+          >
+            <div
+              class="flex items-center gap-2 text-blue-950 font-bold text-xs"
+            >
+              <i class="fa-solid fa-lightbulb text-amber-500"></i>
+              <span id="explanation-title">Kunci & Pembahasan:</span>
+            </div>
+            <div
+              id="explanation-text"
+              class="text-xs text-blue-900 leading-relaxed"
+            ></div>
+          </div>
+
+          <!-- BOTTOM CARD NAVIGATION -->
+          <div
+            class="flex items-center justify-between pt-4 border-t border-slate-100"
+          >
+            <button
+              id="btn-prev"
+              onclick="navigateQuestion(-1)"
+              class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all disabled:opacity-40 flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-chevron-left text-[10px]"></i> Sebelumnya
+            </button>
+            <span
+              id="q-counter-text"
+              class="text-xs text-slate-500 font-normal font-mono"
+            >
+              1 / 24
+            </span>
+            <button
+              id="btn-next"
+              onclick="navigateQuestion(1)"
+              class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all disabled:opacity-40 flex items-center gap-1.5 shadow-sm"
+            >
+              Selanjutnya <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: QUESTION NAVIGATOR & EXAM INFO -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- NUMBER GRID PALETTE -->
+        <div
+          class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3"
+        >
+          <div class="flex items-center justify-between">
+            <h3
+              class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-grid-2 text-blue-600"></i> Navigasi Soal
+            </h3>
+            <span
+              id="answered-count-badge"
+              class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200"
+            >
+              0 dari 24 Terjawab
+            </span>
+          </div>
+
+          <!-- BAGIAN 1: PG GRID -->
+          <div class="space-y-1 pt-1">
+            <span
+              class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider block"
+              >Bagian I: Pilihan Ganda (1-15)</span
+            >
+            <div id="number-grid-pg" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- BAGIAN 2: URAIAN KONSEPTUAL GRID -->
+          <div class="space-y-1 pt-2 border-t border-slate-100">
+            <span
+              class="text-[10px] font-extrabold text-purple-700 uppercase tracking-wider block"
+              >Bagian II: Uraian Konseptual (16-22)</span
+            >
+            <div id="number-grid-uraian" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- BAGIAN 3: KALKULASI & SIMULASI GRID -->
+          <div class="space-y-1 pt-2 border-t border-slate-100">
+            <span
+              class="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider block"
+              >Bagian III: Kalkulasi & Simulasi (23-24)</span
+            >
+            <div
+              id="number-grid-bagian3"
+              class="grid grid-cols-5 gap-1.5"
+            ></div>
+          </div>
+
+          <!-- LEGEND -->
+          <div
+            class="grid grid-cols-3 gap-1 pt-3 border-t border-slate-100 text-[10px] text-slate-500 font-medium text-center"
+          >
+            <div class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Belum
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Dijawab
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Aktif
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAM INSTRUCTIONS CARD -->
+        <div
+          class="bg-blue-700 text-white rounded-2xl p-4 border border-blue-600 space-y-2.5 shadow-sm"
+        >
+          <div class="flex items-center gap-2 text-sky-200 font-bold text-xs">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Petunjuk Pengerjaan UTS</span>
+          </div>
+          <ul
+            class="text-[11px] text-blue-100 space-y-1.5 leading-relaxed font-normal"
+          >
+            <li class="flex items-start gap-1.5">
+              <i class="fa-solid fa-check text-sky-300 text-[10px] mt-0.5"></i>
+              <span
+                ><strong>Bagian I (#1 - #15):</strong> Pilihan Ganda (Pilih A,
+                B, C, D, atau E).</span
+              >
+            </li>
+            <li class="flex items-start gap-1.5">
+              <i class="fa-solid fa-check text-sky-300 text-[10px] mt-0.5"></i>
+              <span
+                ><strong>Bagian II (#16 - #22):</strong> Soal Uraian Konseptual
+                PLC.</span
+              >
+            </li>
+            <li class="flex items-start gap-1.5">
+              <i class="fa-solid fa-star text-amber-300 text-[10px] mt-0.5"></i>
+              <span
+                ><strong>Bagian III (#23 - #24):</strong> Analisis Simulasi &
+                Kalkulasi Scaling Analog.</span
+              >
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500 mt-6"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        &copy; 2026 XI Teknik Mekatronika - SMK SMTI Yogyakarta.
+      </div>
+    </footer>
+
+    <!-- HIDDEN IFRAMES UNTUK MEMUAT DATA SOAL BAGIAN 1 & 2 -->
+    <iframe
+      id="frame-bagian1"
+      src="bagian1.html"
+      class="hidden"
+      onload="partLoaded(1)"
+    ></iframe>
+    <iframe
+      id="frame-bagian2"
+      src="bagian2.html"
+      class="hidden"
+      onload="partLoaded(2)"
+    ></iframe>
+
+    <!-- MAIN ENGINE & CONTROLLER SCRIPT -->
+    <script>
+      let questionsData = [];
+      let currentQuestionIndex = 0;
+      let userAnswers = {};
+      let partsLoadedState = { 1: false, 2: false };
+      let isInitialized = false;
+
+      function partLoaded(partNum) {
+        partsLoadedState[partNum] = true;
+        if (partsLoadedState[1] && partsLoadedState[2]) {
+          assembleQuestions();
+        }
+      }
+
+      // Mengekstrak script dari file HTML bagian1 & bagian2 jika iframe terblokir CORS (file://)
+      async function loadViaFetchFallback() {
+        try {
+          const files = ["bagian1.html", "bagian2.html"];
+          for (const file of files) {
+            const res = await fetch(file);
+            if (!res.ok) continue;
+            const htmlText = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, "text/html");
+            const scripts = doc.querySelectorAll("script");
+            scripts.forEach((s) => {
+              if (s.textContent) {
+                const execScript = document.createElement("script");
+                execScript.textContent = s.textContent;
+                document.body.appendChild(execScript);
+              }
+            });
+          }
+
+          const f1 = window.bagian1Data || [];
+          const f2 = window.bagian2Data || [];
+          questionsData = [...f1, ...f2];
+
+          if (questionsData.length > 0 && !isInitialized) {
+            isInitialized = true;
+            initExam();
+          } else if (questionsData.length === 0) {
+            showLoadError();
+          }
+        } catch (err) {
+          console.error("Fallback fetch gagal:", err);
+          showLoadError();
+        }
+      }
+
+      function showLoadError() {
+        document.getElementById("q-text").innerHTML = `
+          <div class="p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-xs space-y-2">
+            <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Gagal memuat file <code>bagian1.html</code> atau <code>bagian2.html</code>.</p>
+            <p>Pastikan file <strong>index.html</strong>, <strong>bagian1.html</strong>, <strong>bagian2.html</strong>, <strong>23.html</strong>, dan <strong>24.html</strong> berada dalam <strong>satu folder yang sama</strong>, serta jalankan melalui Web Server / Live Server (bukan langsung klik dua kali <code>file://</code>).</p>
+          </div>
+        `;
+      }
+
+      function assembleQuestions() {
+        if (isInitialized) return;
+        try {
+          const f1 =
+            document.getElementById("frame-bagian1").contentWindow
+              .bagian1Data || [];
+          const f2 =
+            document.getElementById("frame-bagian2").contentWindow
+              .bagian2Data || [];
+
+          questionsData = [...f1, ...f2];
+
+          if (questionsData.length > 0) {
+            isInitialized = true;
+            initExam();
+          } else {
+            loadViaFetchFallback();
+          }
+        } catch (e) {
+          console.warn("Akses iframe diblokir, beralih ke metode fetch...", e);
+          loadViaFetchFallback();
+        }
+      }
+
+      // Pengaman jika onload iframe tidak terpanggil dalam 1.5 detik
+      setTimeout(() => {
+        if (!isInitialized) {
+          assembleQuestions();
+        }
+      }, 1500);
+
+      function initExam() {
+        renderPalette();
+        renderQuestion(currentQuestionIndex);
+      }
+
+      function renderPalette() {
+        const gridPg = document.getElementById("number-grid-pg");
+        const gridUraian = document.getElementById("number-grid-uraian");
+        const gridBagian3 = document.getElementById("number-grid-bagian3");
+
+        gridPg.innerHTML = "";
+        gridUraian.innerHTML = "";
+        gridBagian3.innerHTML = "";
+
+        // Render tombol untuk Soal 1 - 22
+        questionsData.forEach((q, idx) => {
+          if (q.id <= 15) {
+            const btn = document.createElement("button");
+            btn.id = `palette-btn-${idx}`;
+            btn.onclick = () => jumpToQuestion(idx);
+            btn.className = getPaletteBtnClass(idx);
+            btn.textContent = q.id;
+            gridPg.appendChild(btn);
+          } else if (q.id <= 22) {
+            const btn = document.createElement("button");
+            btn.id = `palette-btn-${idx}`;
+            btn.onclick = () => jumpToQuestion(idx);
+            btn.className = getPaletteBtnClass(idx);
+            btn.textContent = q.id;
+            gridUraian.appendChild(btn);
+          }
+        });
+
+        // Tombol 23 & 24 langsung menuju 23.html dan 24.html
+        gridBagian3.innerHTML = `
+          <a href="23.html" class="w-full h-8 rounded-lg text-xs font-bold transition-all flex items-center justify-center border bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-sm">23</a>
+          <a href="24.html" class="w-full h-8 rounded-lg text-xs font-bold transition-all flex items-center justify-center border bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-sm">24</a>
+        `;
+
+        updateProgress();
+      }
+
+      function getPaletteBtnClass(idx) {
+        const isCurrent = idx === currentQuestionIndex;
+        const isAnswered =
+          userAnswers[idx] !== undefined && userAnswers[idx] !== "";
+
+        let base =
+          "w-full h-8 rounded-lg text-xs font-bold transition-all flex items-center justify-center border ";
+        if (isCurrent)
+          return (
+            base +
+            "bg-sky-400 text-white border-sky-500 shadow-sm ring-2 ring-sky-300"
+          );
+        if (isAnswered)
+          return base + "bg-blue-600 text-white border-blue-700 shadow-sm";
+        return (
+          base +
+          "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
+        );
+      }
+
+      function updatePaletteButtons() {
+        questionsData.forEach((q, idx) => {
+          if (q.id <= 22) {
+            const btn = document.getElementById(`palette-btn-${idx}`);
+            if (btn) btn.className = getPaletteBtnClass(idx);
+          }
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = Object.keys(userAnswers).filter(
+          (k) => userAnswers[k] !== undefined && userAnswers[k] !== "",
+        ).length;
+
+        document.getElementById("answered-count-badge").textContent =
+          `${answeredCount} dari 24 Terjawab`;
+
+        const percentage = (answeredCount / 24) * 100;
+        document.getElementById("exam-progress-bar").style.width =
+          `${percentage}%`;
+      }
+
+      function renderQuestion(index) {
+        const q = questionsData[index];
+        if (!q) return;
+
+        document.getElementById("q-number-badge").textContent = `Soal #${q.id}`;
+        document.getElementById("q-counter-text").textContent =
+          `${index + 1} / 24`;
+
+        // Badge Tipe Soal
+        const typeBadge = document.getElementById("q-type-badge");
+        if (q.type === "pg") {
+          typeBadge.textContent = "Bagian I: Pilihan Ganda";
+          typeBadge.className =
+            "bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md";
+        } else if (q.type === "uraian") {
+          typeBadge.textContent = "Bagian II: Uraian Konseptual";
+          typeBadge.className =
+            "bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md";
+        }
+
+        // Render Media / Visual
+        const visualBox = document.getElementById("visual-container");
+        if (q.visualHTML) {
+          visualBox.innerHTML = q.visualHTML;
+          visualBox.classList.remove("hidden");
+        } else {
+          visualBox.innerHTML = "";
+          visualBox.classList.add("hidden");
+        }
+
+        // Teks Soal (format **teks** menjadi <strong>teks</strong>)
+        document.getElementById("q-text").innerHTML = q.text.replace(
+          /\*\*(.*?)\*\*/g,
+          "<strong>$1</strong>",
+        );
+
+        // Container Pilihan / Input Uraian
+        const optionsBox = document.getElementById("options-container");
+        optionsBox.innerHTML = "";
+
+        if (q.type === "pg") {
+          q.options.forEach((optText, optIdx) => {
+            const isSelected = userAnswers[index] === optIdx;
+            const optBtn = document.createElement("div");
+            optBtn.onclick = () => selectOption(index, optIdx);
+            optBtn.className = `p-3.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+              isSelected
+                ? "bg-blue-50 border-blue-600 text-blue-950 font-medium shadow-sm"
+                : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800"
+            }`;
+
+            const labelChar = String.fromCharCode(65 + optIdx);
+            const formattedOpt = optText.replace(
+              /\*\*(.*?)\*\*/g,
+              "<strong>$1</strong>",
+            );
+            optBtn.innerHTML = `
+              <div class="w-6 h-6 rounded-lg ${isSelected ? "bg-blue-600 text-white" : "bg-white border border-slate-300 text-slate-600"} flex items-center justify-center text-xs font-bold shrink-0">
+                ${labelChar}
+              </div>
+              <div class="text-xs sm:text-sm leading-relaxed">${formattedOpt}</div>
+            `;
+            optionsBox.appendChild(optBtn);
+          });
+        } else {
+          // Tipe Uraian Konseptual
+          const currentText = userAnswers[index] || "";
+          const textarea = document.createElement("textarea");
+          textarea.rows = 5;
+          textarea.className =
+            "w-full p-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-sans";
+          textarea.placeholder = "Ketik jawaban lengkap Anda di sini...";
+          textarea.value = currentText;
+          textarea.oninput = (e) => {
+            userAnswers[index] = e.target.value;
+            updatePaletteButtons();
+            updateProgress();
+          };
+          optionsBox.appendChild(textarea);
+        }
+
+        // Pembahasan Box
+        const expBox = document.getElementById("explanation-box");
+        if (q.explanation) {
+          document.getElementById("explanation-text").innerHTML = q.explanation;
+          expBox.classList.remove("hidden");
+        } else {
+          expBox.classList.add("hidden");
+        }
+
+        // Status Navigasi Tombol
+        document.getElementById("btn-prev").disabled = index === 0;
+        document.getElementById("btn-next").disabled =
+          index === questionsData.length - 1;
+
+        updatePaletteButtons();
+      }
+
+      function selectOption(qIdx, optIdx) {
+        userAnswers[qIdx] = optIdx;
+        renderQuestion(qIdx);
+        updateProgress();
+      }
+
+      function navigateQuestion(step) {
+        const target = currentQuestionIndex + step;
+        if (target >= 0 && target < questionsData.length) {
+          currentQuestionIndex = target;
+          renderQuestion(currentQuestionIndex);
+        }
+      }
+
+      function jumpToQuestion(idx) {
+        currentQuestionIndex = idx;
+        renderQuestion(currentQuestionIndex);
+      }
+    </script>
+  </body>
+</html>

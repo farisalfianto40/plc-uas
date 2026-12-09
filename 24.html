@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>
+      Soa 24 - Sistem Pemilah Barang Warna (Solenoid & Conveyor PLC)
+    </title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .font-mono-digital {
+        font-family: "Share Tech Mono", monospace;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+      .piston-arm {
+        transition: height 0.15s ease-out;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden pb-16"
+  >
+    <!-- HEADER / NAVIGATION BAR -->
+    <header
+      class="bg-blue-600 text-white sticky top-0 z-50 border-b border-blue-700 shadow-md"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <!-- LOGO & JUDUL -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center font-black text-lg shadow-md shrink-0"
+          >
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div>
+            <h1
+              class="text-sm sm:text-base font-black text-white leading-tight mt-0.5"
+            >
+              UAS - XI Teknik Mekatronika SMK SMTI Yogyakarta
+            </h1>
+          </div>
+        </div>
+
+        <!-- TOMBOL KEMBALI (BACK TO INDEX) -->
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white text-xs font-bold rounded-xl border border-blue-500/50 shadow-sm transition-all"
+        >
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          <span>Kembali</span>
+        </a>
+      </div>
+
+      <!-- TOP PROGRESS BAR -->
+      <div class="w-full bg-blue-900/40 h-1.5">
+        <div
+          id="exam-progress-bar"
+          class="bg-sky-300 h-full w-0 transition-all duration-300"
+        ></div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="p-2 sm:p-4 max-w-6xl mx-auto w-full space-y-3 sm:space-y-4">
+      <!-- HEADER -->
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span
+            class="text-[9px] sm:text-[10px] font-extrabold bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider"
+          >
+            Soal 24 PEMILAH BARANG
+          </span>
+        </div>
+        <h1
+          class="text-xs sm:text-base font-bold text-slate-900 leading-tight mt-1"
+        >
+          Sistem Pemilah Warna Boks (Color Sensor & Dual Solenoid Actuator)
+        </h1>
+      </div>
+
+      <!-- SECTION 1: DESKRIPSI SOAL & TABEL ALOKASI I/O -->
+      <section
+        class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-5 space-y-3"
+      >
+        <div class="flex items-start gap-2.5 sm:gap-3">
+          <div
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 text-xs sm:text-sm shadow-md mt-0.5"
+          >
+            <i class="fa-solid fa-filter"></i>
+          </div>
+          <div>
+            <h2 class="text-xs sm:text-base font-extrabold text-slate-900">
+              Deskripsi Sistem: Otomasi Pemilah Boks Merah & Biru Berbasis PLC
+            </h2>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium">
+              Pengontrolan Motor Konveyor, Sensor Deteksi Warna, dan Aktuator
+              Solenoid Pendorong
+            </p>
+          </div>
+        </div>
+
+        <p class="text-[11px] sm:text-sm text-slate-700 leading-relaxed">
+          Sistem konveyor pemilah bekerja secara otomatis memisahkan boks merah
+          dan boks biru dengan aturan operasi sebagai berikut:
+          <br />
+          1. <b>Aktivasi Utama (Pengunci Motor):</b> Tekan
+          <span class="font-mono text-emerald-700 font-bold"
+            >PB_START (0.00)</span
+          >
+          untuk mengaktifkan dan mengunci langsung relay
+          <span class="font-mono text-indigo-700 font-bold"
+            >MOTOR_CONVEYOR (100.01)</span
+          >. Penggerak motor konveyor dan lampu indikator
+          <span class="font-mono text-sky-700 font-bold"
+            >LAMP_RUN (100.04)</span
+          >
+          akan terus beroperasi.
+          <br />
+          2. <b>Pemilahan Boks Merah:</b> Saat boks merah melintas di Stasiun 1,
+          sensor warna merah
+          <span class="font-mono text-rose-700 font-bold">SENS_RED (0.03)</span>
+          akan ON dan memicu solenoid pendorong merah
+          <span class="font-mono text-rose-700 font-bold"
+            >SOL_RED (100.02)</span
+          >
+          untuk mendorong boks keluar dari jalur utama ke penampungan merah.
+          <br />
+          3. <b>Pemilahan Boks Biru:</b> Saat boks biru melintas di Stasiun 2,
+          sensor warna biru
+          <span class="font-mono text-sky-700 font-bold">SENS_BLUE (0.04)</span>
+          akan ON dan memicu solenoid pendorong biru
+          <span class="font-mono text-sky-700 font-bold"
+            >SOL_BLUE (100.03)</span
+          >
+          untuk mendorong boks keluar ke penampungan biru.
+          <br />
+          4. <b>Manual Stop & Emergency:</b> Menekan
+          <span class="font-mono text-amber-700 font-bold">PB_STOP (0.01)</span>
+          atau
+          <span class="font-mono text-red-700 font-bold">EMERGENCY (0.02)</span>
+          akan menghentikan seluruh sistem secara langsung.
+        </p>
+
+        <!-- Tabel Alokasi I/O PLC -->
+        <div class="overflow-x-auto pt-1 -mx-1 sm:mx-0">
+          <table
+            class="w-full text-left text-[10px] sm:text-[11px] border border-slate-200 rounded-lg overflow-hidden min-w-[500px]"
+          >
+            <thead
+              class="bg-slate-900 text-white font-bold text-[9px] sm:text-[10px] uppercase"
+            >
+              <tr>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Tipe</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Nama Simbol</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Alamat PLC</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Kontak Logic</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-slate-200 font-mono text-[9.5px] sm:text-[10.5px]"
+            >
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-sky-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  PB_START
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-indigo-600 font-bold"
+                >
+                  0.00
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-indigo-600"
+                >
+                  NO ┤ ├
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Tombol Start (Momentary)
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-amber-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">PB_STOP</td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-amber-600 font-bold"
+                >
+                  0.01
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-amber-600"
+                >
+                  NC ┤/├
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Tombol Stop System Manual
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-red-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  EMERGENCY
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-red-600 font-bold"
+                >
+                  0.02
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-red-600"
+                >
+                  NC ┤/├
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Sakelar Emergency Shutoff
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-rose-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SENS_RED
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-rose-600 font-bold"
+                >
+                  0.03
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-rose-600"
+                >
+                  NO ┤ ├
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Sensor Warna Merah (Stasiun 1)
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-sky-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SENS_BLUE
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-sky-600 font-bold"
+                >
+                  0.04
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-sky-600"
+                >
+                  NO ┤ ├
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Sensor Warna Biru (Stasiun 2)
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-emerald-600"
+                >
+                  OUTPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  MOTOR_CONVEYOR
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-emerald-600 font-bold"
+                >
+                  100.01
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-emerald-600"
+                >
+                  COIL -( )-
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Motor Penggerak Konveyor Utama (Self-Latching)
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-emerald-600"
+                >
+                  OUTPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">SOL_RED</td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-emerald-600 font-bold"
+                >
+                  100.02
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-emerald-600"
+                >
+                  COIL -( )-
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Solenoid Pendorong Boks Merah
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-emerald-600"
+                >
+                  OUTPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SOL_BLUE
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-emerald-600 font-bold"
+                >
+                  100.03
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-emerald-600"
+                >
+                  COIL -( )-
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Solenoid Pendorong Boks Biru
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-emerald-600"
+                >
+                  OUTPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  LAMP_RUN
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-emerald-600 font-bold"
+                >
+                  100.04
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold text-emerald-600"
+                >
+                  COIL -( )-
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Lampu Indikator Konveyor Running
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ANIMASI FISIK MEKATRONIKA KONVEYOR (TEMA CERAH & TATA LETAK RAPI) -->
+      <section
+        class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-xs space-y-3"
+      >
+        <div
+          class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-100 pb-2"
+        >
+          <div class="flex items-center gap-2">
+            <i
+              class="fa-solid fa-industry text-indigo-600 text-xs sm:text-sm"
+            ></i>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">
+              Simulasi Fisik Sorting Conveyor & Dual Solenoid
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span
+              id="badge-sim-status"
+              class="text-[9px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold border border-slate-300"
+            >
+              System Standby
+            </span>
+          </div>
+        </div>
+
+        <!-- ANIMASI SVG BACKGROUND CERAH DENGAN LABEL RAPI -->
+        <div
+          class="bg-slate-50 rounded-2xl border border-slate-200 p-2 overflow-hidden shadow-inner flex flex-col items-center justify-center relative"
+        >
+          <svg
+            width="100%"
+            height="240"
+            viewBox="0 0 500 240"
+            class="select-none w-full h-auto max-w-[650px]"
+          >
+            <!-- BACKGROUND & STRUCTURE SUPPORTS -->
+            <rect x="0" y="0" width="500" height="240" fill="#f8fafc" rx="12" />
+
+            <rect
+              x="70"
+              y="140"
+              width="12"
+              height="50"
+              fill="#cbd5e1"
+              stroke="#94a3b8"
+              stroke-width="1"
+            />
+            <rect
+              x="244"
+              y="140"
+              width="12"
+              height="50"
+              fill="#cbd5e1"
+              stroke="#94a3b8"
+              stroke-width="1"
+            />
+            <rect
+              x="418"
+              y="140"
+              width="12"
+              height="50"
+              fill="#cbd5e1"
+              stroke="#94a3b8"
+              stroke-width="1"
+            />
+            <rect x="50" y="185" width="400" height="8" rx="2" fill="#64748b" />
+
+            <!-- SORTING BINS BELOW CONVEYOR -->
+            <!-- Red Bin -->
+            <rect
+              x="160"
+              y="160"
+              width="50"
+              height="40"
+              fill="#ffe4e6"
+              rx="4"
+              stroke="#f43f5e"
+              stroke-width="1.5"
+            />
+            <text
+              x="185"
+              y="184"
+              text-anchor="middle"
+              fill="#e11d48"
+              class="text-[8px] font-mono font-extrabold"
+            >
+              RED BIN
+            </text>
+
+            <!-- Blue Bin -->
+            <rect
+              x="290"
+              y="160"
+              width="50"
+              height="40"
+              fill="#e0f2fe"
+              rx="4"
+              stroke="#0284c7"
+              stroke-width="1.5"
+            />
+            <text
+              x="315"
+              y="184"
+              text-anchor="middle"
+              fill="#0369a1"
+              class="text-[8px] font-mono font-extrabold"
+            >
+              BLUE BIN
+            </text>
+
+            <!-- MAIN CONVEYOR BELT BODY -->
+            <rect
+              x="50"
+              y="110"
+              width="400"
+              height="30"
+              rx="15"
+              fill="#334155"
+              stroke="#1e293b"
+              stroke-width="2"
+            />
+
+            <!-- ANIMATED BELT MOTION LINES -->
+            <line
+              id="belt-line-top"
+              x1="65"
+              y1="110"
+              x2="435"
+              y2="110"
+              stroke="#f8fafc"
+              stroke-width="2"
+              stroke-dasharray="8 6"
+            />
+            <line
+              id="belt-line-bottom"
+              x1="65"
+              y1="140"
+              x2="435"
+              y2="140"
+              stroke="#cbd5e1"
+              stroke-width="2"
+              stroke-dasharray="8 6"
+            />
+
+            <!-- ROLLERS (LEFT & RIGHT) -->
+            <g id="roller-left" transform="translate(65, 125)">
+              <circle
+                cx="0"
+                cy="0"
+                r="11"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1.5"
+              />
+              <line
+                x1="-8"
+                y1="0"
+                x2="8"
+                y2="0"
+                stroke="#1e293b"
+                stroke-width="2"
+              />
+              <line
+                x1="0"
+                y1="-8"
+                x2="0"
+                y2="8"
+                stroke="#1e293b"
+                stroke-width="2"
+              />
+            </g>
+            <g id="roller-right" transform="translate(435, 125)">
+              <circle
+                cx="0"
+                cy="0"
+                r="11"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1.5"
+              />
+              <line
+                x1="-8"
+                y1="0"
+                x2="8"
+                y2="0"
+                stroke="#1e293b"
+                stroke-width="2"
+              />
+              <line
+                x1="0"
+                y1="-8"
+                x2="0"
+                y2="8"
+                stroke="#1e293b"
+                stroke-width="2"
+              />
+            </g>
+
+            <!-- MOTOR HOUSING (100.01) -->
+            <rect
+              id="motor-housing"
+              x="38"
+              y="145"
+              width="44"
+              height="32"
+              rx="4"
+              fill="#64748b"
+              stroke="#334155"
+              stroke-width="1.5"
+            />
+            <text
+              x="60"
+              y="164"
+              text-anchor="middle"
+              fill="#ffffff"
+              class="text-[7.5px] font-mono font-bold"
+            >
+              MOTOR
+            </text>
+
+            <!-- SENSOR RED (0.03) & SOLENOID RED (100.02) -->
+            <g transform="translate(185, 30)">
+              <!-- Sensor Label (Di atas) -->
+              <text
+                x="0"
+                y="-6"
+                text-anchor="middle"
+                fill="#e11d48"
+                class="text-[7.5px] font-mono font-bold"
+              >
+                SENS_RED (0.03)
+              </text>
+              <!-- Sensor Body -->
+              <rect
+                x="-14"
+                y="0"
+                width="28"
+                height="24"
+                rx="3"
+                fill="#ffffff"
+                stroke="#e11d48"
+                stroke-width="1.5"
+              />
+              <circle
+                id="led-sens-red"
+                cx="0"
+                cy="12"
+                r="4"
+                fill="#94a3b8"
+                stroke="#e11d48"
+                stroke-width="1"
+              />
+
+              <!-- Solenoid Actuator Cylinder -->
+              <rect
+                x="-9"
+                y="24"
+                width="18"
+                height="26"
+                rx="2"
+                fill="#e2e8f0"
+                stroke="#64748b"
+                stroke-width="1"
+              />
+              <text
+                x="0"
+                y="38"
+                text-anchor="middle"
+                fill="#334155"
+                class="text-[6.5px] font-mono font-extrabold"
+              >
+                SOL_RED
+              </text>
+              <!-- Piston Arm (Pushes down when SOL_RED 100.02 active) -->
+              <rect
+                id="piston-red"
+                class="piston-arm"
+                x="-4"
+                y="50"
+                width="8"
+                height="20"
+                fill="#cbd5e1"
+                stroke="#e11d48"
+                stroke-width="1.2"
+              />
+            </g>
+
+            <!-- SENSOR BLUE (0.04) & SOLENOID BLUE (100.03) -->
+            <g transform="translate(315, 30)">
+              <!-- Sensor Label (Di atas) -->
+              <text
+                x="0"
+                y="-6"
+                text-anchor="middle"
+                fill="#0284c7"
+                class="text-[7.5px] font-mono font-bold"
+              >
+                SENS_BLUE (0.04)
+              </text>
+              <!-- Sensor Body -->
+              <rect
+                x="-14"
+                y="0"
+                width="28"
+                height="24"
+                rx="3"
+                fill="#ffffff"
+                stroke="#0284c7"
+                stroke-width="1.5"
+              />
+              <circle
+                id="led-sens-blue"
+                cx="0"
+                cy="12"
+                r="4"
+                fill="#94a3b8"
+                stroke="#0284c7"
+                stroke-width="1"
+              />
+
+              <!-- Solenoid Actuator Cylinder -->
+              <rect
+                x="-9"
+                y="24"
+                width="18"
+                height="26"
+                rx="2"
+                fill="#e2e8f0"
+                stroke="#64748b"
+                stroke-width="1"
+              />
+              <text
+                x="0"
+                y="38"
+                text-anchor="middle"
+                fill="#334155"
+                class="text-[6.5px] font-mono font-extrabold"
+              >
+                SOL_BLUE
+              </text>
+              <!-- Piston Arm (Pushes down when SOL_BLUE 100.03 active) -->
+              <rect
+                id="piston-blue"
+                class="piston-arm"
+                x="-4"
+                y="50"
+                width="8"
+                height="20"
+                fill="#cbd5e1"
+                stroke="#0284c7"
+                stroke-width="1.2"
+              />
+            </g>
+
+            <!-- DYNAMIC MOVING BOX -->
+            <g id="box-group" transform="translate(70, 75)">
+              <rect
+                id="box-body"
+                x="0"
+                y="0"
+                width="32"
+                height="32"
+                rx="4"
+                fill="#ef4444"
+                stroke="#ffffff"
+                stroke-width="1.5"
+              />
+              <text
+                id="box-label"
+                x="16"
+                y="20"
+                text-anchor="middle"
+                fill="#ffffff"
+                class="text-[8px] font-mono font-extrabold"
+              >
+                RED
+              </text>
+            </g>
+
+            <!-- STATUS INDICATORS LED BOARD DENGAN DOKUMEN RAPI DIBAGIAN ATAS -->
+            <g transform="translate(20, 10)">
+              <!-- MOTOR CONVEYOR (100.01) -->
+              <circle
+                id="led-motor-run"
+                cx="8"
+                cy="6"
+                r="4.5"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1"
+              />
+              <text
+                x="18"
+                y="9"
+                fill="#334155"
+                class="text-[8px] font-mono font-extrabold"
+              >
+                100.01 MOTOR
+              </text>
+
+              <!-- SOL RED STATUS (100.02) -->
+              <circle
+                id="led-sol-red-status"
+                cx="135"
+                cy="6"
+                r="4.5"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1"
+              />
+              <text
+                x="145"
+                y="9"
+                fill="#334155"
+                class="text-[8px] font-mono font-extrabold"
+              >
+                100.02 SOL_RED
+              </text>
+
+              <!-- SOL BLUE STATUS (100.03) -->
+              <circle
+                id="led-sol-blue-status"
+                cx="260"
+                cy="6"
+                r="4.5"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1"
+              />
+              <text
+                x="270"
+                y="9"
+                fill="#334155"
+                class="text-[8px] font-mono font-extrabold"
+              >
+                100.03 SOL_BLUE
+              </text>
+
+              <!-- LAMP RUN (100.04) -->
+              <circle
+                id="led-lamp-run"
+                cx="385"
+                cy="6"
+                r="4.5"
+                fill="#ef4444"
+                stroke="#334155"
+                stroke-width="1"
+              />
+              <text
+                x="395"
+                y="9"
+                fill="#334155"
+                class="text-[8px] font-mono font-extrabold"
+              >
+                100.04 LAMP_RUN
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- PANEL TOMBOL OPERATOR INTERAKTIF -->
+        <div
+          class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5 max-w-5xl mx-auto w-full"
+        >
+          <button
+            onmousedown="triggerStartBtn(true)"
+            onmouseup="triggerStartBtn(false)"
+            ontouchstart="triggerStartBtn(true)"
+            ontouchend="triggerStartBtn(false)"
+            class="px-2 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-[10px] sm:text-xs font-bold font-mono transition-all active:scale-95 shadow-xs text-center select-none"
+          >
+            <i class="fa-solid fa-play mr-1"></i> 0.00 START
+          </button>
+
+          <button
+            onmousedown="triggerStopBtn(true)"
+            onmouseup="triggerStopBtn(false)"
+            ontouchstart="triggerStopBtn(true)"
+            ontouchend="triggerStopBtn(false)"
+            class="px-2 py-2 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-xl text-[10px] sm:text-xs font-bold font-mono transition-all active:scale-95 shadow-xs text-center select-none"
+          >
+            <i class="fa-solid fa-stop mr-1"></i> 0.01 STOP
+          </button>
+
+          <button
+            onmousedown="triggerEmergencyBtn(true)"
+            onmouseup="triggerEmergencyBtn(false)"
+            ontouchstart="triggerEmergencyBtn(true)"
+            ontouchend="triggerEmergencyBtn(false)"
+            class="px-2 py-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white rounded-xl text-[10px] sm:text-xs font-bold font-mono transition-all active:scale-95 shadow-xs text-center select-none"
+          >
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> 0.02 E-STOP
+          </button>
+
+          <button
+            onclick="spawnBox('red')"
+            class="px-2 py-2 bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white rounded-xl text-[10px] sm:text-xs font-bold font-mono transition-all active:scale-95 shadow-xs text-center"
+          >
+            <i class="fa-solid fa-box mr-1"></i> SPAWN MERAH
+          </button>
+
+          <button
+            onclick="spawnBox('blue')"
+            class="col-span-2 sm:col-span-1 px-2 py-2 bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white rounded-xl text-[10px] sm:text-xs font-bold font-mono transition-all active:scale-95 shadow-xs text-center"
+          >
+            <i class="fa-solid fa-box mr-1"></i> SPAWN BIRU
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EDITOR LADDER INTERAKTIF (CX-PROGRAMMER STYLE) -->
+      <section
+        class="bg-white rounded-2xl border border-slate-200 shadow-xs p-2.5 sm:p-4 space-y-3"
+      >
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"
+        >
+          <div class="flex items-center gap-2">
+            <i
+              class="fa-solid fa-laptop-code text-indigo-600 text-xs sm:text-sm"
+            ></i>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">
+              CX-Programmer Interactive Ladder Editor
+            </h2>
+          </div>
+
+          <!-- MODUS OPERASI PLC -->
+          <div class="flex items-center gap-2">
+            <span
+              id="plc-mode-badge"
+              class="text-[9px] font-mono bg-red-100 text-red-800 px-2 py-0.5 rounded-full font-extrabold border border-red-300"
+            >
+              PLC: STOP MODE
+            </span>
+            <div
+              class="flex items-center bg-slate-200 p-0.5 rounded-lg border border-slate-300"
+            >
+              <button
+                id="btn-plc-run"
+                onclick="setPlcMode('RUN')"
+                class="px-2 py-1 sm:px-2.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95"
+              >
+                <i class="fa-solid fa-play text-[8px] text-emerald-600"></i> RUN
+              </button>
+              <button
+                id="btn-plc-stop"
+                onclick="setPlcMode('STOP')"
+                class="px-2 py-1 sm:px-2.5 bg-red-600 text-white rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+              >
+                <i class="fa-solid fa-square text-[8px]"></i> STOP
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLBAR PEMILIHAN KOMPONEN -->
+        <div
+          class="bg-slate-50 p-2 sm:p-2.5 rounded-xl border border-slate-200 space-y-2"
+        >
+          <div
+            class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5"
+          >
+            <button
+              onclick="selectTool('NO')"
+              id="tool-NO"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-indigo-600 font-black">┤ ├</span> NO
+            </button>
+            <button
+              onclick="selectTool('NC')"
+              id="tool-NC"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-rose-600 font-black">┤/├</span> NC
+            </button>
+            <button
+              onclick="selectTool('COIL')"
+              id="tool-COIL"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-emerald-600 font-black">-( )-</span> Coil
+            </button>
+            <button
+              onclick="selectTool('WIRE_H')"
+              id="tool-WIRE_H"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-sky-600 border border-sky-600 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-white transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="font-black">──</span> Wire H
+            </button>
+            <button
+              onclick="selectTool('WIRE_V')"
+              id="tool-WIRE_V"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-indigo-600 font-black">│</span> Wire V
+            </button>
+            <button
+              onclick="selectTool('DELETE')"
+              id="tool-DELETE"
+              class="tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-red-600 hover:bg-red-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs"
+            >
+              <i class="fa-solid fa-trash text-[9px]"></i> Hapus Sel
+            </button>
+          </div>
+
+          <!-- BANNER INFORMASI TOOL AKTIF -->
+          <div
+            class="flex items-center justify-between pt-1 text-[10px] sm:text-[11px] bg-sky-50/70 p-1.5 sm:p-2 rounded-lg border border-sky-100"
+          >
+            <div
+              id="tool-status-hint"
+              class="text-sky-900 font-medium flex items-center gap-1 truncate mr-1"
+            >
+              <i class="fa-solid fa-thumbtack text-sky-600 shrink-0"></i>
+              <span class="truncate"
+                >Alat: Wire Horizontal (──). Klik sel grid untuk
+                menempelkan.</span
+              >
+            </div>
+            <button
+              onclick="deselectTool()"
+              id="btn-cancel-tool"
+              class="px-2 py-0.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-md text-[9px] sm:text-[10px] font-bold shrink-0 transition-all"
+            >
+              Reset Tool
+            </button>
+          </div>
+        </div>
+
+        <!-- ACTION CONTROL WORKSPACE -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 w-full sm:w-auto">
+            <button
+              onclick="addRung()"
+              class="flex-1 sm:flex-none px-2.5 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-[10px] sm:text-xs font-bold transition-all shadow-2xs active:scale-95"
+            >
+              + Tambah Rung
+            </button>
+            <button
+              onclick="resetWorkspace()"
+              class="flex-1 sm:flex-none px-2.5 py-1.5 bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 rounded-xl text-[10px] sm:text-xs font-bold transition-all active:scale-95"
+            >
+              Reset Workspace
+            </button>
+          </div>
+        </div>
+
+        <!-- WORKSPACE GRID WORK AREA -->
+        <div
+          class="w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/50 p-1 sm:p-2"
+        >
+          <div
+            id="workspace-container"
+            class="space-y-3 min-w-[580px] sm:min-w-0"
+          >
+            <!-- Render Rung oleh JS -->
+          </div>
+        </div>
+
+        <!-- RESULT LOG FEEDBACK TERMINAL -->
+        <div
+          id="user-test-result"
+          class="p-2.5 rounded-xl bg-slate-900 text-sky-400 font-mono text-[10px] sm:text-[11px] border border-slate-800 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-terminal text-xs text-sky-400 shrink-0"></i>
+          <span
+            >Lembar kerja siap. Susun program Ladder Diagram sesuai aturan I/O,
+            lalu aktifkan Mode RUN.</span
+          >
+        </div>
+      </section>
+
+      <!-- MODAL SETTING ALAMAT KOMPONEN -->
+      <div
+        id="modal-setting"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-md max-w-[92vw] w-full p-4 sm:p-5 border border-slate-200 shadow-2xl space-y-3 sm:space-y-4 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto"
+        >
+          <div>
+            <h3
+              id="modal-title"
+              class="text-xs sm:text-base font-extrabold text-sky-700"
+            >
+              Setting Alamat Komponen Pemilah Warna
+            </h3>
+            <p
+              id="modal-subtitle"
+              class="text-[10px] sm:text-[11px] text-slate-500 font-medium"
+            >
+              Pilih Alamat Sesuai Tabel Alokasi I/O Sistem Pemilah Boks:
+            </p>
+          </div>
+
+          <!-- INSTANT PRESETS GRID -->
+          <div
+            class="grid grid-cols-2 gap-1.5 sm:gap-2"
+            id="preset-buttons-container"
+          >
+            <button
+              type="button"
+              onclick="applyPreset('0.00', 'PB_START')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-sky-700 text-[11px] sm:text-xs"
+              >
+                0.00
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                PB_START (NO)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('0.01', 'PB_STOP')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-amber-200 bg-amber-50/50 hover:bg-amber-100 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-amber-700 text-[11px] sm:text-xs"
+              >
+                0.01
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                PB_STOP (NC)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('0.02', 'EMERGENCY')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-red-200 bg-red-50/50 hover:bg-red-100 transition-all col-span-2"
+            >
+              <div
+                class="font-mono font-bold text-red-700 text-[11px] sm:text-xs"
+              >
+                0.02
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                EMERGENCY (NC)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('0.03', 'SENS_RED')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-rose-700 text-[11px] sm:text-xs"
+              >
+                0.03
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                SENS_RED (Sensor Merah)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('0.04', 'SENS_BLUE')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-sky-200 bg-sky-50/50 hover:bg-sky-100 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-sky-700 text-[11px] sm:text-xs"
+              >
+                0.04
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                SENS_BLUE (Sensor Biru)
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="applyPreset('100.01', 'MOTOR_CONVEYOR')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100 transition-all col-span-2"
+            >
+              <div
+                class="font-mono font-bold text-emerald-700 text-[11px] sm:text-xs"
+              >
+                100.01
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                MOTOR_CONVEYOR (Penggerak Main Coil)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('100.02', 'SOL_RED')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-rose-700 text-[11px] sm:text-xs"
+              >
+                100.02
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                SOL_RED (Pendorong Red)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('100.03', 'SOL_BLUE')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-sky-200 bg-sky-50/50 hover:bg-sky-100 transition-all"
+            >
+              <div
+                class="font-mono font-bold text-sky-700 text-[11px] sm:text-xs"
+              >
+                100.03
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                SOL_BLUE (Pendorong Blue)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('100.04', 'LAMP_RUN')"
+              class="preset-btn text-left p-1.5 sm:p-2 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100 transition-all col-span-2"
+            >
+              <div
+                class="font-mono font-bold text-emerald-700 text-[11px] sm:text-xs"
+              >
+                100.04
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate"
+              >
+                LAMP_RUN (Lampu Indikator Running)
+              </div>
+            </button>
+          </div>
+
+          <div class="border-t border-dashed border-slate-200"></div>
+
+          <!-- CUSTOM INPUT FORM -->
+          <div class="space-y-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-1"
+                >Alamat Custom:</label
+              >
+              <input
+                type="text"
+                id="modal-custom-addr"
+                placeholder="Contoh: 0.00 / 100.01"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-1"
+                >Label Simbol:</label
+              >
+              <input
+                type="text"
+                id="modal-custom-label"
+                placeholder="Contoh: SOL_RED atau SENS_BLUE"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- MODAL ACTIONS -->
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              onclick="closeModal()"
+              class="px-3.5 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl transition-all"
+            >
+              Batal
+            </button>
+            <button
+              onclick="saveModalSetting()"
+              class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs"
+            >
+              Simpan
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- JAVASCRIPT ENGINE SIMULASI SINKRON PLC & PHYSICAL ANIMATION -->
+    <script>
+      const NUM_COLS = 7;
+
+      // Hardware Input Signals
+      let pbStart = false;
+      let pbStop = false;
+      let pbEmergency = false;
+      let sensRed = false; // 0.03
+      let sensBlue = false; // 0.04
+
+      // Coils & System Outputs
+      let motorConveyor = false; // 100.01
+      let solRed = false; // 100.02
+      let solBlue = false; // 100.03
+      let lampRun = false; // 100.04
+
+      // Physical Conveyor & Box Object State
+      let boxX = 70;
+      let boxY = 75;
+      let boxColor = "red"; // 'red' or 'blue'
+      let boxPushed = false;
+      let rollerAngle = 0;
+      let beltOffset = 0;
+
+      // PLC Execution Control
+      let plcMode = "STOP";
+      let workBits = {};
+
+      function createEmptyRow() {
+        return Array.from({ length: NUM_COLS }, () => ({
+          type: "EMPTY",
+          address: "",
+          label: "",
+          vWire: false,
+        }));
+      }
+
+      function getInitialRungs() {
+        return [{ id: 1, rows: [createEmptyRow()] }];
+      }
+
+      let rungs = getInitialRungs();
+      let selectedTool = "WIRE_H";
+      let pendingCellTarget = null;
+
+      function getBitState(addr, label) {
+        const cleanAddr = (addr || "").trim().toUpperCase();
+        const cleanLbl = (label || "").trim().toUpperCase();
+
+        if (cleanAddr === "0.00" || cleanLbl.includes("START")) return pbStart;
+        if (cleanAddr === "0.01" || cleanLbl.includes("STOP")) return pbStop;
+        if (cleanAddr === "0.02" || cleanLbl.includes("EMERGENCY"))
+          return pbEmergency;
+        if (cleanAddr === "0.03" || cleanLbl.includes("SENS_RED"))
+          return sensRed;
+        if (cleanAddr === "0.04" || cleanLbl.includes("SENS_BLUE"))
+          return sensBlue;
+
+        if (workBits.hasOwnProperty(cleanAddr)) {
+          return !!workBits[cleanAddr];
+        }
+
+        return false;
+      }
+
+      // PLC SCAN ENGINE
+      function scanPLC() {
+        if (plcMode !== "RUN") {
+          workBits = {};
+          motorConveyor = false;
+          solRed = false;
+          solBlue = false;
+          lampRun = false;
+          return;
+        }
+
+        let newWorkBits = { ...workBits };
+
+        rungs.forEach((rung) => {
+          const numRows = rung.rows.length;
+          const numCols = NUM_COLS;
+
+          let energized = Array.from({ length: numRows }, () =>
+            Array(numCols + 1).fill(false),
+          );
+
+          for (let r = 0; r < numRows; r++) {
+            energized[r][0] = true;
+          }
+
+          let changed = true;
+          let iter = 0;
+          const maxIter = numRows * numCols * 5;
+
+          while (changed && iter < maxIter) {
+            changed = false;
+            iter++;
+
+            for (let r = 0; r < numRows; r++) {
+              for (let c = 0; c < numCols; c++) {
+                const cell = rung.rows[r][c];
+                if (!cell || cell.type === "EMPTY") continue;
+
+                let conducts = false;
+                if (cell.type === "WIRE_H") conducts = true;
+                else if (cell.type === "NO")
+                  conducts = getBitState(cell.address, cell.label);
+                else if (cell.type === "NC")
+                  conducts = !getBitState(cell.address, cell.label);
+                else if (cell.type === "COIL") conducts = true;
+
+                if (conducts) {
+                  if (energized[r][c] && !energized[r][c + 1]) {
+                    energized[r][c + 1] = true;
+                    changed = true;
+                  }
+                  if (energized[r][c + 1] && !energized[r][c]) {
+                    energized[r][c] = true;
+                    changed = true;
+                  }
+                }
+              }
+
+              for (let c = 0; c < numCols; c++) {
+                const cell = rung.rows[r][c];
+                if (cell && cell.vWire) {
+                  if (r > 0) {
+                    if (energized[r][c + 1] && !energized[r - 1][c + 1]) {
+                      energized[r - 1][c + 1] = true;
+                      changed = true;
+                    }
+                    if (energized[r - 1][c + 1] && !energized[r][c + 1]) {
+                      energized[r][c + 1] = true;
+                      changed = true;
+                    }
+                  }
+                  if (r < numRows - 1) {
+                    if (energized[r][c + 1] && !energized[r + 1][c + 1]) {
+                      energized[r + 1][c + 1] = true;
+                      changed = true;
+                    }
+                    if (energized[r + 1][c + 1] && !energized[r][c + 1]) {
+                      energized[r][c + 1] = true;
+                      changed = true;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          for (let r = 0; r < numRows; r++) {
+            for (let c = 0; c < numCols; c++) {
+              const cell = rung.rows[r][c];
+              if (cell && cell.type === "COIL") {
+                const addr = (cell.address || "").trim().toUpperCase();
+                if (addr) {
+                  newWorkBits[addr] = energized[r][c];
+                }
+              }
+            }
+          }
+        });
+
+        workBits = newWorkBits;
+
+        // Output State Synchronize
+        motorConveyor = !!workBits["100.01"];
+        solRed = !!workBits["100.02"];
+        solBlue = !!workBits["100.03"];
+        lampRun = !!workBits["100.04"];
+      }
+
+      function evaluateRungGrid(rung) {
+        const numRows = rung.rows.length;
+        const numCols = NUM_COLS;
+
+        let energizedNodes = Array.from({ length: numRows }, () =>
+          Array(numCols + 1).fill(false),
+        );
+
+        if (plcMode === "RUN") {
+          for (let r = 0; r < numRows; r++) {
+            energizedNodes[r][0] = true;
+          }
+        }
+
+        function cellConducts(r, c) {
+          const cell = rung.rows[r][c];
+          if (!cell || cell.type === "EMPTY") return false;
+          if (cell.type === "WIRE_H") return true;
+
+          const state = getBitState(cell.address, cell.label);
+
+          if (cell.type === "NO") return state;
+          if (cell.type === "NC") return !state;
+          if (cell.type === "COIL") return true;
+
+          return false;
+        }
+
+        let changed = true;
+        let iter = 0;
+        while (changed && iter < numRows * numCols * 4) {
+          changed = false;
+          iter++;
+
+          for (let r = 0; r < numRows; r++) {
+            for (let c = 0; c <= numCols; c++) {
+              if (!energizedNodes[r][c]) continue;
+
+              if (c < numCols && cellConducts(r, c)) {
+                if (!energizedNodes[r][c + 1]) {
+                  energizedNodes[r][c + 1] = true;
+                  changed = true;
+                }
+              }
+
+              if (c > 0 && cellConducts(r, c - 1)) {
+                if (!energizedNodes[r][c - 1]) {
+                  energizedNodes[r][c - 1] = true;
+                  changed = true;
+                }
+              }
+
+              if (r > 0 && c > 0) {
+                if (rung.rows[r][c - 1] && rung.rows[r][c - 1].vWire) {
+                  if (!energizedNodes[r - 1][c]) {
+                    energizedNodes[r - 1][c] = true;
+                    changed = true;
+                  }
+                }
+              }
+
+              if (r < numRows - 1 && c > 0) {
+                if (rung.rows[r + 1][c - 1] && rung.rows[r + 1][c - 1].vWire) {
+                  if (!energizedNodes[r + 1][c]) {
+                    energizedNodes[r + 1][c] = true;
+                    changed = true;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        return energizedNodes;
+      }
+
+      // UPDATE SIMULASI FISIK AKTUATOR & SENSOR (MEKATRONIKA ANIMATED)
+      function updateConveyorLogic() {
+        scanPLC();
+
+        // Sensor Detection Logic based on real-time Box Position
+        if (boxY <= 90) {
+          sensRed = boxX >= 165 && boxX <= 200 && boxColor === "red";
+          sensBlue = boxX >= 295 && boxX <= 330 && boxColor === "blue";
+        } else {
+          sensRed = false;
+          sensBlue = false;
+        }
+
+        // Conveyor Motion & Belt Animations
+        if (motorConveyor) {
+          beltOffset = (beltOffset + 1.2) % 14;
+          rollerAngle = (rollerAngle + 4) % 360;
+
+          if (!boxPushed && boxY <= 75) {
+            boxX += 0.5;
+            if (boxX >= 435) {
+              // Jika boks lewat tanpa terdorong, reset dari depan
+              boxX = 70;
+            }
+          }
+        }
+
+        // Solenoid Actuator Sorting Trigger Detection
+        if (
+          solRed &&
+          boxX >= 160 &&
+          boxX <= 210 &&
+          boxColor === "red" &&
+          boxY <= 85
+        ) {
+          boxPushed = true;
+        }
+        if (
+          solBlue &&
+          boxX >= 290 &&
+          boxX <= 340 &&
+          boxColor === "blue" &&
+          boxY <= 85
+        ) {
+          boxPushed = true;
+        }
+
+        // Pushed Animation Downwards into Sorting Bins
+        if (boxPushed) {
+          if (boxY < 160) {
+            boxY += 2.2; // Push down
+            boxX += 0.2;
+          } else {
+            boxY = 160; // Inside bin
+          }
+        }
+      }
+
+      function simulationLoop() {
+        updateConveyorLogic();
+        updatePhysicalDisplay();
+
+        if (plcMode === "RUN") {
+          renderWorkspace();
+        }
+
+        requestAnimationFrame(simulationLoop);
+      }
+
+      // UPDATE SVG & DISPLAY ELEMENTS
+      function updatePhysicalDisplay() {
+        const boxGroup = document.getElementById("box-group");
+        const boxBody = document.getElementById("box-body");
+        const boxLabel = document.getElementById("box-label");
+
+        const ledSensRed = document.getElementById("led-sens-red");
+        const ledSensBlue = document.getElementById("led-sens-blue");
+
+        const pistonRed = document.getElementById("piston-red");
+        const pistonBlue = document.getElementById("piston-blue");
+
+        const ledMotorRun = document.getElementById("led-motor-run");
+        const ledLampRun = document.getElementById("led-lamp-run");
+        const ledSolRedStatus = document.getElementById("led-sol-red-status");
+        const ledSolBlueStatus = document.getElementById("led-sol-blue-status");
+
+        const motorHousing = document.getElementById("motor-housing");
+        const badgeSim = document.getElementById("badge-sim-status");
+
+        const rollerLeft = document.getElementById("roller-left");
+        const rollerRight = document.getElementById("roller-right");
+
+        const beltLineTop = document.getElementById("belt-line-top");
+        const beltLineBottom = document.getElementById("belt-line-bottom");
+
+        if (!boxGroup) return;
+
+        boxGroup.setAttribute("transform", `translate(${boxX}, ${boxY})`);
+
+        if (boxColor === "red") {
+          boxBody.setAttribute("fill", "#ef4444");
+          boxBody.setAttribute("stroke", "#ffffff");
+          boxLabel.textContent = "RED";
+        } else {
+          boxBody.setAttribute("fill", "#0284c7");
+          boxBody.setAttribute("stroke", "#ffffff");
+          boxLabel.textContent = "BLUE";
+        }
+
+        // Conveyor Rollers & Belt Moving Animation
+        rollerLeft.setAttribute(
+          "transform",
+          `translate(65, 125) rotate(${rollerAngle})`,
+        );
+        rollerRight.setAttribute(
+          "transform",
+          `translate(435, 125) rotate(${rollerAngle})`,
+        );
+
+        if (beltLineTop)
+          beltLineTop.setAttribute("stroke-dashoffset", beltOffset);
+        if (beltLineBottom)
+          beltLineBottom.setAttribute("stroke-dashoffset", -beltOffset);
+
+        // Sensor LEDs
+        ledSensRed.setAttribute("fill", sensRed ? "#f43f5e" : "#cbd5e1");
+        ledSensBlue.setAttribute("fill", sensBlue ? "#0284c7" : "#cbd5e1");
+
+        // Solenoid Pistons Extension
+        pistonRed.setAttribute("height", solRed ? "38" : "20");
+        pistonBlue.setAttribute("height", solBlue ? "38" : "20");
+
+        // Output Status LEDs
+        ledMotorRun.setAttribute("fill", motorConveyor ? "#10b981" : "#94a3b8");
+        ledLampRun.setAttribute("fill", lampRun ? "#10b981" : "#ef4444");
+        ledSolRedStatus.setAttribute("fill", solRed ? "#f43f5e" : "#94a3b8");
+        ledSolBlueStatus.setAttribute("fill", solBlue ? "#0284c7" : "#94a3b8");
+
+        motorHousing.setAttribute(
+          "fill",
+          motorConveyor ? "#10b981" : "#64748b",
+        );
+
+        if (plcMode === "STOP") {
+          badgeSim.className =
+            "text-[9px] font-mono bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold border border-red-300";
+          badgeSim.textContent = "PLC Mode: STOP";
+        } else if (boxPushed && boxY >= 160) {
+          badgeSim.className =
+            "text-[9px] font-mono bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded font-bold border border-indigo-300";
+          badgeSim.textContent = "Boks Terpilah Masuk Bin!";
+        } else if (motorConveyor) {
+          badgeSim.className =
+            "text-[9px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold border border-emerald-300 animate-pulse";
+          badgeSim.textContent = "Sorting Conveyor Running";
+        } else {
+          badgeSim.className =
+            "text-[9px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold border border-slate-300";
+          badgeSim.textContent = "System Standby";
+        }
+      }
+
+      function triggerStartBtn(state) {
+        pbStart = state;
+      }
+      function triggerStopBtn(state) {
+        pbStop = state;
+      }
+      function triggerEmergencyBtn(state) {
+        pbEmergency = state;
+      }
+
+      function spawnBox(color) {
+        boxX = 70;
+        boxY = 75;
+        boxColor = color;
+        boxPushed = false;
+        sensRed = false;
+        sensBlue = false;
+      }
+
+      function setPlcMode(targetMode) {
+        if (plcMode === targetMode) return;
+        plcMode = targetMode;
+
+        if (targetMode === "STOP") {
+          workBits = {};
+          motorConveyor = false;
+          solRed = false;
+          solBlue = false;
+          lampRun = false;
+        }
+
+        applyPlcModeUI(targetMode);
+        renderWorkspace();
+        testUserProgram();
+      }
+
+      function applyPlcModeUI(mode) {
+        const btnRun = document.getElementById("btn-plc-run");
+        const btnStop = document.getElementById("btn-plc-stop");
+        const badgeMode = document.getElementById("plc-mode-badge");
+
+        if (mode === "RUN") {
+          btnRun.className =
+            "px-2 py-1 sm:px-2.5 bg-emerald-600 text-white rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          btnStop.className =
+            "px-2 py-1 sm:px-2.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95";
+          badgeMode.className =
+            "text-[9px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-extrabold border border-emerald-300 animate-pulse";
+          badgeMode.textContent = "PLC: RUN MODE";
+        } else {
+          btnRun.className =
+            "px-2 py-1 sm:px-2.5 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95";
+          btnStop.className =
+            "px-2 py-1 sm:px-2.5 bg-red-600 text-white rounded-md text-[9px] sm:text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          badgeMode.className =
+            "text-[9px] font-mono bg-red-100 text-red-800 px-2 py-0.5 rounded-full font-extrabold border border-red-300";
+          badgeMode.textContent = "PLC: STOP MODE";
+        }
+      }
+
+      function selectTool(tool) {
+        if (plcMode !== "STOP") return;
+        selectedTool = tool;
+
+        document.querySelectorAll(".tool-btn").forEach((b) => {
+          b.className =
+            "tool-btn px-2 py-1.5 sm:px-2.5 bg-white border border-slate-300 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs";
+        });
+
+        const activeBtn = document.getElementById(`tool-${tool}`);
+        if (activeBtn) {
+          activeBtn.className =
+            "tool-btn px-2 py-1.5 sm:px-2.5 bg-indigo-600 border border-indigo-600 rounded-lg text-[10px] sm:text-xs font-mono font-bold text-white transition-all flex items-center justify-center sm:justify-start gap-1 active:scale-95 shadow-2xs";
+        }
+
+        const hintMap = {
+          NO: "Kontak NO (Normally Open)",
+          NC: "Kontak NC (Normally Closed)",
+          COIL: "Coil Output Relay",
+          WIRE_H: "Wire Horizontal (──)",
+          WIRE_V: "Wire Vertikal (│)",
+          DELETE: "Hapus Komponen Sel",
+        };
+
+        const hintContainer = document.getElementById("tool-status-hint");
+        if (hintContainer) {
+          hintContainer.innerHTML = `<i class="fa-solid fa-thumbtack text-sky-600 shrink-0"></i> Alat: <strong class="font-bold">${hintMap[tool] || tool}</strong>. Klik sel grid untuk menempelkan.`;
+        }
+      }
+
+      function deselectTool() {
+        selectTool("WIRE_H");
+      }
+
+      function deleteRowFromRung(rIdx, rowIdx) {
+        if (plcMode !== "STOP") return;
+        if (rungs[rIdx].rows.length <= 1) {
+          alert("Setiap Rung minimal harus memiliki 1 baris!");
+          return;
+        }
+        rungs[rIdx].rows.splice(rowIdx, 1);
+        renderWorkspace();
+      }
+
+      function renderWorkspace() {
+        const container = document.getElementById("workspace-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        if (plcMode === "RUN") {
+          const lockBanner = document.createElement("div");
+          lockBanner.className =
+            "p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10.5px] font-bold flex items-center gap-2";
+          lockBanner.innerHTML = `<i class="fa-solid fa-lock text-amber-600 text-xs"></i> <span>Editor Terkunci (PLC RUN Mode). Ubah ke Mode STOP untuk merangkai.</span>`;
+          container.appendChild(lockBanner);
+        }
+
+        rungs.forEach((rung, rIdx) => {
+          const energizedGrid = evaluateRungGrid(rung);
+
+          const rungDiv = document.createElement("div");
+          rungDiv.className =
+            "bg-white p-2 rounded-xl border border-slate-300 space-y-1.5 shadow-2xs w-full overflow-hidden";
+
+          const header = document.createElement("div");
+          header.className =
+            "flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-sky-800 font-mono border-b border-slate-100 pb-1";
+          header.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="bg-sky-100 text-sky-900 px-1.5 py-0.5 rounded">Rung ${rIdx}</span>
+              <button onclick="addRowToRung(${rIdx})" class="px-2 py-0.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded text-[9px] font-sans transition-all font-bold">
+                + Baris (Paralel)
+              </button>
+            </div>
+            <button onclick="deleteRung(${rIdx})" class="px-2 py-0.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 rounded text-[9px] font-sans transition-all font-bold">
+              <i class="fa-solid fa-trash text-[8px]"></i> Hapus Rung
+            </button>
+          `;
+          rungDiv.appendChild(header);
+
+          rung.rows.forEach((row, rowIdx) => {
+            const rowWrapper = document.createElement("div");
+            rowWrapper.className = "flex items-center gap-1.5 w-full relative";
+
+            const gridDiv = document.createElement("div");
+            gridDiv.className =
+              "flex-1 flex items-center bg-slate-50 p-1 rounded-lg border border-slate-200 relative gap-0 justify-between";
+
+            const railColor =
+              plcMode === "RUN" ? "bg-emerald-500" : "bg-slate-400";
+            const leftRail = document.createElement("div");
+            leftRail.className = `w-1 sm:w-1.5 h-11 sm:h-14 ${railColor} rounded-xs shrink-0 z-10 shadow-2xs transition-colors`;
+            gridDiv.appendChild(leftRail);
+
+            row.forEach((cell, cIdx) => {
+              const nodeLeftPowered = energizedGrid[rowIdx][cIdx];
+              const nodeRightPowered = energizedGrid[rowIdx][cIdx + 1];
+              let wireColorClass =
+                nodeLeftPowered && nodeRightPowered
+                  ? "bg-emerald-500 shadow-xs"
+                  : "bg-slate-700";
+
+              const cellBtn = document.createElement("button");
+              cellBtn.className = `flex-1 min-w-0 h-11 sm:h-14 border-r border-dashed border-slate-300 bg-white ${plcMode === "STOP" ? "hover:bg-sky-50 cursor-pointer" : "cursor-not-allowed"} flex flex-col items-center justify-center transition-all relative group overflow-hidden px-0.5`;
+              cellBtn.onclick = () => onCellClick(rIdx, rowIdx, cIdx);
+
+              const wireLine = `<div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] ${wireColorClass} z-0"></div>`;
+
+              let vWireHTML = "";
+              if (cell.vWire) {
+                const vPowered =
+                  nodeRightPowered &&
+                  rowIdx > 0 &&
+                  energizedGrid[rowIdx - 1][cIdx + 1];
+                const vColor = vPowered ? "bg-emerald-500" : "bg-indigo-600";
+                vWireHTML = `<div class="absolute right-0 top-0 bottom-1/2 w-[3px] ${vColor} z-20"></div>`;
+              }
+
+              if (cell.type === "EMPTY") {
+                cellBtn.innerHTML = `
+                  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-slate-300 border-b border-dashed border-slate-300 z-0"></div>
+                  <span class="text-slate-300 text-[9px] font-bold z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 px-0.5 rounded">+</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "WIRE_H") {
+                cellBtn.innerHTML = `${wireLine}${vWireHTML}`;
+              } else if (cell.type === "NO") {
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-indigo-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "0.00"}</span>
+                  <div class="flex items-center justify-center gap-1 sm:gap-2 my-0.5 z-10 bg-white px-0.5">
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                  </div>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "PB_START"}</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "NC") {
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-rose-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "0.01"}</span>
+                  <div class="relative flex items-center justify-center gap-1 sm:gap-2 my-0.5 z-10 bg-white px-0.5">
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="absolute w-3 sm:w-4 h-0.5 bg-slate-800 rotate-45"></div>
+                  </div>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "PB_STOP"}</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "COIL") {
+                const coilText = nodeLeftPowered
+                  ? "text-emerald-600 font-black"
+                  : "text-slate-800";
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-emerald-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "100.01"}</span>
+                  <span class="text-[9px] sm:text-xs font-mono font-black ${coilText} my-0.5 z-10 bg-white px-0.5">-( )</span>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "MOTOR_CONVEYOR"}</span>
+                  ${vWireHTML}
+                `;
+              }
+
+              gridDiv.appendChild(cellBtn);
+            });
+
+            const rightRail = document.createElement("div");
+            rightRail.className =
+              "w-1 sm:w-1.5 h-11 sm:h-14 bg-slate-800 rounded-xs shrink-0 ml-auto z-10 shadow-2xs flex items-center justify-center relative";
+            gridDiv.appendChild(rightRail);
+
+            if (plcMode === "STOP" && rung.rows.length > 1) {
+              const delRowBtn = document.createElement("button");
+              delRowBtn.className =
+                "absolute -right-2 -bottom-1 z-30 w-5 h-5 rounded-full bg-red-600 hover:bg-red-700 active:scale-90 text-white flex items-center justify-center shadow-md border border-white cursor-pointer";
+              delRowBtn.title = "Hapus Baris Ini";
+              delRowBtn.innerHTML = `<i class="fa-solid fa-xmark text-[9px]"></i>`;
+              delRowBtn.onclick = (e) => {
+                e.stopPropagation();
+                deleteRowFromRung(rIdx, rowIdx);
+              };
+              gridDiv.appendChild(delRowBtn);
+            }
+
+            rowWrapper.appendChild(gridDiv);
+            rungDiv.appendChild(rowWrapper);
+          });
+
+          container.appendChild(rungDiv);
+        });
+      }
+
+      function onCellClick(rIdx, rowIdx, cIdx) {
+        if (plcMode !== "STOP") return;
+        const currentCell = rungs[rIdx].rows[rowIdx][cIdx];
+
+        if (selectedTool === "DELETE") {
+          rungs[rIdx].rows[rowIdx][cIdx] = {
+            type: "EMPTY",
+            address: "",
+            label: "",
+            vWire: false,
+          };
+          renderWorkspace();
+          return;
+        }
+
+        if (selectedTool === "WIRE_H") {
+          currentCell.type = currentCell.type === "WIRE_H" ? "EMPTY" : "WIRE_H";
+          renderWorkspace();
+          return;
+        }
+
+        if (selectedTool === "WIRE_V") {
+          currentCell.vWire = !currentCell.vWire;
+          renderWorkspace();
+          return;
+        }
+
+        if (["NO", "NC", "COIL"].includes(selectedTool)) {
+          pendingCellTarget = [rIdx, rowIdx, cIdx];
+          openModal(selectedTool);
+        }
+      }
+
+      function openModal(toolType) {
+        const modal = document.getElementById("modal-setting");
+        document.getElementById("modal-title").innerText =
+          `Setting Alamat: ${toolType}`;
+        if (!pendingCellTarget) return;
+
+        const [rIdx, rowIdx, cIdx] = pendingCellTarget;
+        const current = rungs[rIdx].rows[rowIdx][cIdx];
+        document.getElementById("modal-custom-addr").value =
+          current.address || (toolType === "COIL" ? "100.01" : "0.00");
+        document.getElementById("modal-custom-label").value =
+          current.label ||
+          (toolType === "COIL" ? "MOTOR_CONVEYOR" : "PB_START");
+
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("modal-setting").classList.add("hidden");
+        pendingCellTarget = null;
+      }
+
+      function applyPreset(addr, label) {
+        document.getElementById("modal-custom-addr").value = addr;
+        document.getElementById("modal-custom-label").value = label;
+      }
+
+      function saveModalSetting() {
+        if (!pendingCellTarget) return;
+        const addr = document.getElementById("modal-custom-addr").value.trim();
+        const label = document
+          .getElementById("modal-custom-label")
+          .value.trim();
+        const [rIdx, rowIdx, cIdx] = pendingCellTarget;
+        const targetCell = rungs[rIdx].rows[rowIdx][cIdx];
+
+        targetCell.type = selectedTool;
+        targetCell.address = addr || "0.00";
+        targetCell.label = label || "SYMBOL";
+
+        closeModal();
+        renderWorkspace();
+      }
+
+      function addRung() {
+        if (plcMode !== "STOP") return;
+        rungs.push({ id: Date.now(), rows: [createEmptyRow()] });
+        renderWorkspace();
+      }
+
+      function addRowToRung(rIdx) {
+        if (plcMode !== "STOP") return;
+        rungs[rIdx].rows.push(createEmptyRow());
+        renderWorkspace();
+      }
+
+      function deleteRung(rIdx) {
+        if (plcMode !== "STOP") return;
+        if (rungs.length <= 1) {
+          alert("Minimal harus ada 1 Rung pada workspace!");
+          return;
+        }
+        rungs.splice(rIdx, 1);
+        renderWorkspace();
+      }
+
+      function resetWorkspace() {
+        if (plcMode !== "STOP") return;
+        rungs = getInitialRungs();
+        renderWorkspace();
+        testUserProgram();
+      }
+
+      function testUserProgram() {
+        const terminal = document.getElementById("user-test-result");
+        if (!terminal) return;
+
+        let hasStart = false,
+          hasMotorCoil = false,
+          hasSolRed = false,
+          hasSolBlue = false;
+
+        rungs.forEach((r) => {
+          r.rows.forEach((row) => {
+            row.forEach((cell) => {
+              if (cell.address === "0.00") hasStart = true;
+              if (cell.address === "100.01" && cell.type === "COIL")
+                hasMotorCoil = true;
+              if (cell.address === "100.02" && cell.type === "COIL")
+                hasSolRed = true;
+              if (cell.address === "100.03" && cell.type === "COIL")
+                hasSolBlue = true;
+            });
+          });
+        });
+
+        if (hasStart && hasMotorCoil && hasSolRed && hasSolBlue) {
+          terminal.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400"></i> <span class="text-emerald-300">Rangkaian Pemilah Motor Konveyor & Aktuator Solenoid Lengkap! Aktifkan Mode RUN untuk menguji pemilahan.</span>`;
+        } else if (hasMotorCoil && (!hasSolRed || !hasSolBlue)) {
+          terminal.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> <span class="text-amber-200">Solenoid Belum Lengkap: Tambahkan Coil SOL_RED (100.02) dan SOL_BLUE (100.03) yang dipicu masing-masing sensor warna.</span>`;
+        } else {
+          terminal.innerHTML = `<i class="fa-solid fa-terminal text-sky-400"></i> <span class="text-sky-300">Workspace siap disesuaikan. Aktifkan Mode RUN untuk menguji ladder logic secara real-time.</span>`;
+        }
+      }
+
+      function fitSolutionOnMobile() {
+        const inner = document.getElementById("solution-ladder-inner");
+        const container = document.getElementById("solution-ladder-container");
+        if (!inner || !container) return;
+
+        const availableWidth = container.clientWidth - 16;
+        const targetWidth = 650;
+
+        if (availableWidth < targetWidth && availableWidth > 0) {
+          const scale = availableWidth / targetWidth;
+          inner.style.transform = `scale(${scale})`;
+          inner.style.transformOrigin = "top left";
+          inner.style.width = `${targetWidth}px`;
+          container.style.height = `${inner.offsetHeight * scale + 20}px`;
+        } else {
+          inner.style.transform = "none";
+          inner.style.width = "auto";
+          container.style.height = "auto";
+        }
+      }
+
+      window.addEventListener("resize", fitSolutionOnMobile);
+
+      window.onload = () => {
+        selectTool("WIRE_H");
+        renderWorkspace();
+        testUserProgram();
+        simulationLoop();
+      };
+    </script>
+  </body>
+</html>

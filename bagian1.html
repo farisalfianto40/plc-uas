@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bagian I: Pilihan Ganda</title>
+  </head>
+  <body>
+    <script>
+      // ==========================================
+      // VISUAL TEMPLATES BAGIAN I
+      // ==========================================
+
+      const FX2N_TABLE_VISUAL = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 mb-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-table-cells text-blue-600 text-sm"></i>
+            <span class="text-xs font-bold text-slate-800">Tabel Referensi Spesifikasi PLC FX2N Series:</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-center border-collapse border border-slate-200">
+              <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="p-2 border border-slate-200" rowspan="2">MODEL</th>
+                  <th class="p-2 border border-slate-200" colspan="2">INPUTS</th>
+                  <th class="p-2 border border-slate-200" colspan="3">OUTPUT TYPE</th>
+                  <th class="p-2 border border-slate-200" rowspan="2">POWER SUPPLY</th>
+                  <th class="p-2 border border-slate-200" rowspan="2">DIMENSIONS mm (inch)</th>
+                  <th class="p-2 border border-slate-200" rowspan="2">MASS (WEIGHT) kg (lbs)</th>
+                </tr>
+                <tr>
+                  <th class="p-1 border border-slate-200 font-semibold">QTY</th>
+                  <th class="p-1 border border-slate-200 font-semibold">TYPE</th>
+                  <th class="p-1 border border-slate-200 font-semibold">QTY</th>
+                  <th class="p-1 border border-slate-200 font-semibold">RELAY</th>
+                  <th class="p-1 border border-slate-200 font-semibold">TRANSISTOR</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-600 font-mono text-[10.5px]">
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-16</td>
+                  <td class="p-2 border">8</td>
+                  <td class="p-2 border font-sans" rowspan="6">24V DC<br>Sink/Source</td>
+                  <td class="p-2 border">8</td>
+                  <td class="p-2 border font-sans" rowspan="6">MR-ES/UL</td>
+                  <td class="p-2 border font-sans" rowspan="6">MT-ESS/UL<br>(Source)</td>
+                  <td class="p-2 border font-sans" rowspan="6">100-240V AC<br>+10% -15%<br>50/60Hz</td>
+                  <td class="p-2 border">130 (5.12) x 90 x 87</td>
+                  <td class="p-2 border">0.60 (1.32)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-32</td>
+                  <td class="p-2 border">16</td>
+                  <td class="p-2 border">16</td>
+                  <td class="p-2 border">150 (5.91) x 90 x 87</td>
+                  <td class="p-2 border">0.65 (1.43)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-48</td>
+                  <td class="p-2 border">24</td>
+                  <td class="p-2 border">24</td>
+                  <td class="p-2 border">182 (7.17) x 90 x 87</td>
+                  <td class="p-2 border">0.85 (1.87)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-64</td>
+                  <td class="p-2 border">32</td>
+                  <td class="p-2 border">32</td>
+                  <td class="p-2 border">220 (8.67) x 90 x 87</td>
+                  <td class="p-2 border">1.00 (2.2)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-80</td>
+                  <td class="p-2 border">40</td>
+                  <td class="p-2 border">40</td>
+                  <td class="p-2 border">285 (11.23) x 90 x 87</td>
+                  <td class="p-2 border">1.20 (2.64)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-bold text-blue-600 font-sans">FX2N-128</td>
+                  <td class="p-2 border">64</td>
+                  <td class="p-2 border">64</td>
+                  <td class="p-2 border">350 (13.78) x 90 x 87</td>
+                  <td class="p-2 border">1.80 (3.96)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const SOAL2_ANIMATED_VISUAL = `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:p-4 mb-4 text-slate-800 font-sans shadow-sm">
+          <div class="text-xs font-bold text-sky-700 tracking-wider mb-2 flex items-center justify-between border-b border-slate-200 pb-2">
+            <span><i class="fa-solid fa-diagram-project text-sky-600 mr-1.5"></i> Diagram Alur Sistem Terintegrasi PLC (Soal #2)</span>
+            <span class="text-[10px] bg-sky-100 text-sky-800 font-bold px-2 py-0.5 rounded-md border border-sky-200">Mode Simulasi Visual</span>
+          </div>
+
+          <svg viewBox="0 0 940 250" class="w-full h-auto bg-white rounded-xl border border-slate-200 shadow-inner" text-anchor="middle">
+            <defs>
+              <linearGradient id="metalGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="feGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="50%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+              <linearGradient id="solenoidGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+
+            <g>
+              <rect x="12" y="12" width="200" height="226" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <text x="112" y="36" fill="#0284c7" font-weight="900" font-size="12">1. SENSOR PROXIMITY</text>
+              <rect x="26" y="80" width="30" height="48" rx="5" fill="url(#feGrad2)" stroke="#475569" stroke-width="1.5"/>
+              <text x="41" y="109" fill="#0f172a" font-weight="bold" font-size="12">Fe</text>
+              <rect x="68" y="87" width="10" height="34" rx="2" fill="#0284c7"/>
+              <rect x="78" y="87" width="60" height="34" fill="url(#metalGrad2)" stroke="#64748b" stroke-width="1"/>
+              <line x1="90" y1="87" x2="90" y2="121" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="102" y1="87" x2="102" y2="121" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="114" y1="87" x2="114" y2="121" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="126" y1="87" x2="126" y2="121" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="138" y="93" width="12" height="22" rx="2" fill="#334155"/>
+              <line x1="150" y1="104" x2="195" y2="104" stroke="#475569" stroke-width="2.5"/>
+              <text x="112" y="172" fill="#0f172a" font-weight="bold" font-size="12">Proximity Induktif</text>
+              <text x="112" y="194" fill="#64748b" font-family="monospace" font-size="11">Sinyal: 0 Volt (OFF)</text>
+            </g>
+
+            <path d="M 195 104 L 215 104 L 215 88 L 236 88" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="3,3"/>
+
+            <g>
+              <rect x="236" y="12" width="210" height="226" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text x="341" y="36" fill="#0369a1" font-weight="900" font-size="12">PLC CONTROLLER</text>
+              <rect x="251" y="50" width="180" height="52" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+              <circle cx="268" cy="68" r="5" fill="#10b981"/>
+              <text x="282" y="72" fill="#0f172a" font-weight="bold" font-size="11" text-anchor="start">RUN</text>
+              <circle cx="375" cy="68" r="4" fill="#cbd5e1"/>
+              <text x="385" y="72" fill="#64748b" font-family="monospace" font-size="11" text-anchor="start">I0.0</text>
+              <circle cx="375" cy="88" r="4" fill="#cbd5e1"/>
+              <text x="385" y="92" fill="#64748b" font-family="monospace" font-size="11" text-anchor="start">Q0.0</text>
+              <rect x="251" y="112" width="180" height="52" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="341" y="130" fill="#0284c7" font-weight="bold" font-size="11">LADDER LOGIC</text>
+              <text x="341" y="149" fill="#0f172a" font-family="monospace" font-size="10.5">IF (I0.0 = 1) THEN Q0.0 = 1</text>
+              <rect x="251" y="174" width="180" height="42" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+              <text x="341" y="199" fill="#0f172a" font-weight="bold" font-size="11">Terminal Output Q0.0</text>
+            </g>
+
+            <path d="M 431 195 L 453 195 L 453 126 L 476 126" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="3,3"/>
+
+            <g>
+              <rect x="476" y="12" width="170" height="226" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="491" y="26" width="140" height="24" rx="6" fill="#f59e0b"/>
+              <text x="561" y="42" fill="#ffffff" font-weight="900" font-size="11.5">3. RELAY KA1</text>
+              <rect x="521" y="66" width="80" height="66" rx="8" fill="#78350f" stroke="#b45309" stroke-width="2"/>
+              <rect x="531" y="76" width="60" height="4" rx="2" fill="#f59e0b" opacity="0.8"/>
+              <rect x="531" y="86" width="60" height="4" rx="2" fill="#f59e0b" opacity="0.8"/>
+              <rect x="531" y="96" width="60" height="4" rx="2" fill="#f59e0b" opacity="0.8"/>
+              <rect x="531" y="106" width="60" height="4" rx="2" fill="#f59e0b" opacity="0.8"/>
+              <rect x="526" y="150" width="70" height="3" rx="1.5" fill="#94a3b8"/>
+              <circle cx="586" cy="151.5" r="6" fill="#f59e0b"/>
+              <circle cx="536" cy="195" r="5" fill="#cbd5e1"/>
+              <text x="548" y="199" fill="#475569" font-weight="bold" font-size="11" text-anchor="start">Coil OFF</text>
+            </g>
+
+            <line x1="646" y1="151.5" x2="681" y2="151.5" stroke="#64748b" stroke-width="2"/>
+
+            <g>
+              <rect x="681" y="12" width="247" height="226" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <text x="804" y="36" fill="#047857" font-weight="900" font-size="11.5">4. KATUP SOLENOID &amp; SILINDER</text>
+              <rect x="696" y="65" width="50" height="80" rx="6" fill="url(#solenoidGrad2)" stroke="#d97706" stroke-width="1.5"/>
+              <rect x="690" y="93" width="8" height="24" rx="2" fill="#475569"/>
+              <text x="721" y="110" fill="#ffffff" font-weight="900" font-size="11">24V DC</text>
+              <text x="721" y="162" fill="#334155" font-weight="bold" font-size="11">Solenoid</text>
+              <path d="M 746 95 L 775 95 L 775 125 L 800 125" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+              <rect x="800" y="100" width="75" height="46" rx="4" fill="url(#metalGrad2)" stroke="#475569" stroke-width="1.5"/>
+              <rect x="808" y="103" width="6" height="40" rx="1" fill="#475569"/>
+              <rect x="861" y="103" width="6" height="40" rx="1" fill="#475569"/>
+              <rect x="875" y="118" width="26" height="10" fill="url(#metalGrad2)" stroke="#64748b" stroke-width="1"/>
+              <rect x="901" y="110" width="10" height="26" rx="2" fill="#334155"/>
+              <text x="804" y="200" fill="#065f46" font-weight="bold" font-size="11.5">Status: MUNDUR (0 Bar)</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const SOAL8_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i> Ladder Diagram PLC (Soal #8)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <svg viewBox="0 0 600 130" class="w-full h-auto bg-[#050811] rounded-xl border border-slate-900">
+            <line x1="8" y1="8" x2="8" y2="122" stroke="#00e5a3" stroke-width="5" stroke-linecap="round" />
+            <line x1="592" y1="8" x2="592" y2="122" stroke="#334155" stroke-width="4" />
+            <line x1="150" y1="8" x2="150" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="300" y1="8" x2="300" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="450" y1="8" x2="450" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+
+            <line x1="8" y1="35" x2="592" y2="35" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 35)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB1</text>
+            </g>
+
+            <g transform="translate(520, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">Q100.00</text>
+            </g>
+
+            <line x1="8" y1="95" x2="592" y2="95" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 95)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB2</text>
+            </g>
+
+            <g transform="translate(250, 95)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">0.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB1</text>
+            </g>
+
+            <g transform="translate(520, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.01</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">Q100.01</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const SOAL10_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-network-wired text-sky-400 mr-1.5"></i> Perbandingan Logika Ladder (Soal #10)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[#050811] p-3 rounded-xl border border-slate-800">
+              <span class="text-[11px] font-bold text-sky-400 block mb-2 text-center">Rangkaian A</span>
+              <svg viewBox="0 0 280 115" class="w-full h-auto">
+                <line x1="6" y1="6" x2="6" y2="109" stroke="#00e5a3" stroke-width="4" />
+                <line x1="274" y1="6" x2="274" y2="109" stroke="#334155" stroke-width="3" />
+                <line x1="6" y1="45" x2="274" y2="45" stroke="#334155" stroke-width="1.5" />
+
+                <g transform="translate(60, 45)">
+                  <rect x="-16" y="-18" width="32" height="12" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+                  <text x="0" y="-9" font-family="monospace" font-size="8" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+                  <line x1="-6" y1="-8" x2="-6" y2="8" stroke="#f8fafc" stroke-width="2" />
+                  <line x1="6" y1="-8" x2="6" y2="8" stroke="#f8fafc" stroke-width="2" />
+                  <rect x="-18" y="14" width="36" height="12" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">A</text>
+                </g>
+
+                <g transform="translate(140, 45)">
+                  <rect x="-16" y="-18" width="32" height="12" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+                  <text x="0" y="-9" font-family="monospace" font-size="8" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.01</text>
+                  <line x1="-6" y1="-8" x2="-6" y2="8" stroke="#f8fafc" stroke-width="2" />
+                  <line x1="6" y1="-8" x2="6" y2="8" stroke="#f8fafc" stroke-width="2" />
+                  <rect x="-18" y="14" width="36" height="12" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">B</text>
+                </g>
+
+                <g transform="translate(235, 45)">
+                  <rect x="-20" y="-18" width="40" height="12" rx="2" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+                  <text x="0" y="-9" font-family="monospace" font-size="8" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+                  <text x="0" y="4" font-family="monospace" font-size="12" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+                  <rect x="-18" y="14" width="36" height="12" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">Y</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="bg-[#050811] p-3 rounded-xl border border-slate-800">
+              <span class="text-[11px] font-bold text-emerald-400 block mb-2 text-center">Rangkaian B</span>
+              <svg viewBox="0 0 280 115" class="w-full h-auto">
+                <line x1="6" y1="6" x2="6" y2="109" stroke="#00e5a3" stroke-width="4" />
+                <line x1="274" y1="6" x2="274" y2="109" stroke="#334155" stroke-width="3" />
+                <line x1="6" y1="35" x2="274" y2="35" stroke="#334155" stroke-width="1.5" />
+                <line x1="45" y1="35" x2="45" y2="85" stroke="#334155" stroke-width="1.5" />
+                <line x1="45" y1="85" x2="135" y2="85" stroke="#334155" stroke-width="1.5" />
+                <line x1="135" y1="85" x2="135" y2="35" stroke="#334155" stroke-width="1.5" />
+
+                <g transform="translate(90, 35)">
+                  <rect x="-16" y="-18" width="32" height="11" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+                  <text x="0" y="-10" font-family="monospace" font-size="7.5" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+                  <line x1="-5" y1="-7" x2="-5" y2="7" stroke="#f8fafc" stroke-width="2" />
+                  <line x1="5" y1="-7" x2="5" y2="7" stroke="#f8fafc" stroke-width="2" />
+                  <rect x="-16" y="12" width="32" height="11" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="20" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#94a3b8" text-anchor="middle">A</text>
+                </g>
+
+                <g transform="translate(90, 85)">
+                  <rect x="-16" y="-18" width="32" height="11" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+                  <text x="0" y="-10" font-family="monospace" font-size="7.5" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.01</text>
+                  <line x1="-5" y1="-7" x2="-5" y2="7" stroke="#f8fafc" stroke-width="2" />
+                  <line x1="5" y1="-7" x2="5" y2="7" stroke="#f8fafc" stroke-width="2" />
+                  <rect x="-16" y="12" width="32" height="11" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="20" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#94a3b8" text-anchor="middle">B</text>
+                </g>
+
+                <g transform="translate(235, 35)">
+                  <rect x="-20" y="-18" width="40" height="12" rx="2" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+                  <text x="0" y="-9" font-family="monospace" font-size="8" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+                  <text x="0" y="4" font-family="monospace" font-size="12" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+                  <rect x="-18" y="14" width="36" height="12" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+                  <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">Y</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const SOAL12_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-microchip text-sky-400 mr-1.5"></i> Diagram Ladder (Soal #12)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <svg viewBox="0 0 600 140" class="w-full h-auto bg-[#050811] rounded-xl border border-slate-900">
+            <line x1="8" y1="8" x2="8" y2="132" stroke="#00e5a3" stroke-width="5" stroke-linecap="round" />
+            <line x1="592" y1="8" x2="592" y2="132" stroke="#334155" stroke-width="4" />
+            <line x1="150" y1="8" x2="150" y2="132" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="300" y1="8" x2="300" y2="132" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="450" y1="8" x2="450" y2="132" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+
+            <line x1="8" y1="35" x2="592" y2="35" stroke="#334155" stroke-width="2" />
+            <line x1="50" y1="35" x2="50" y2="95" stroke="#334155" stroke-width="2" />
+            <line x1="50" y1="95" x2="220" y2="95" stroke="#334155" stroke-width="2" />
+            <line x1="220" y1="95" x2="220" y2="35" stroke="#334155" stroke-width="2" />
+
+            <g transform="translate(135, 35)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-35" y="13" width="70" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB_START</text>
+            </g>
+
+            <g transform="translate(135, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">100.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-35" y="13" width="70" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">MOTOR</text>
+            </g>
+
+            <g transform="translate(330, 35)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">0.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-35" y="13" width="70" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB_STOP</text>
+            </g>
+
+            <g transform="translate(520, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-35" y="13" width="70" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">MOTOR</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const SOAL13_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-arrows-left-right text-amber-400 mr-1.5"></i> Interlock System Forward / Reverse (Soal #13)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <svg viewBox="0 0 600 130" class="w-full h-auto bg-[#050811] rounded-xl border border-slate-900">
+            <line x1="8" y1="8" x2="8" y2="122" stroke="#00e5a3" stroke-width="5" stroke-linecap="round" />
+            <line x1="592" y1="8" x2="592" y2="122" stroke="#334155" stroke-width="4" />
+            <line x1="150" y1="8" x2="150" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="300" y1="8" x2="300" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="450" y1="8" x2="450" y2="122" stroke="#131b2e" stroke-width="1.5" stroke-dasharray="3,3" />
+
+            <line x1="8" y1="35" x2="592" y2="35" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 35)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB_FWD</text>
+            </g>
+
+            <g transform="translate(250, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">100.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">REVERSE</text>
+            </g>
+
+            <g transform="translate(520, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">FORWARD</text>
+            </g>
+
+            <line x1="8" y1="95" x2="592" y2="95" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 95)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">PB_REV</text>
+            </g>
+
+            <g transform="translate(250, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">100.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">FORWARD</text>
+            </g>
+
+            <g transform="translate(520, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.01</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-32" y="13" width="64" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">REVERSE</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const SOAL15_ANIMATED_VISUAL = `
+        <div class="bg-[#111827] border border-slate-700 rounded-2xl p-4 sm:p-5 mb-4 max-w-md mx-auto shadow-2xl text-slate-100 font-sans">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <span class="text-sm font-black tracking-wider text-slate-200">OMRON-CP1E</span>
+            <span class="text-[10px] font-bold bg-slate-800 text-sky-400 px-2.5 py-1 rounded-md border border-slate-700 uppercase tracking-widest">CPU UNIT</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-3.5 text-xs font-bold font-mono">
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-200">PWR</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-emerald-400 font-sans font-bold">ON</span>
+                <span class="w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,1)] ring-2 ring-emerald-300/50"></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-500">RUN</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-slate-500 font-sans font-bold">OFF</span>
+                <span class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700"></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-red-400">ERR/ALM</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-red-400 font-sans font-bold">ON</span>
+                <span class="w-4 h-4 rounded-full bg-red-600 shadow-[0_0_12px_rgba(239,68,68,1)] ring-2 ring-red-400/50 animate-pulse"></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-500">COMM</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-slate-500 font-sans font-bold">OFF</span>
+                <span class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700"></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-500">IN 0.00</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-slate-500 font-sans font-bold">OFF</span>
+                <span class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700"></span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-500">OUT 100.00</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[9px] text-slate-500 font-sans font-bold">OFF</span>
+                <span class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // DATASET BAGIAN I: PILIHAN GANDA (#1 - #15)
+      window.bagian1Data = [
+        {
+          id: 1,
+          type: "pg",
+          text: "3 (tiga) komponen utama PLC adalah...",
+          options: [
+            "Prosesor, sistem memori, dan power supply",
+            "Keyboard, mouse, dan kabel",
+            "Prosesor, sistem memori, dan IC",
+            "Sistem memori, power supply, dan kabel",
+            "Prosesor, power supply, dan IC",
+          ],
+        },
+        {
+          id: 2,
+          type: "pg",
+          visualHTML: SOAL2_ANIMATED_VISUAL,
+          text: "Sebuah benda logam diletakkan di depan sensor proximity. Berdasarkan gambar, jelaskan perubahan I/O digital yang seharusnya terjadi sampai silinder bergerak.",
+          options: [
+            "I0.0 ON → Q0.0 ON → KA1 ON → Solenoid ON → Silinder bergerak",
+            "I0.0 OFF → Q0.0 ON → KA1 OFF → Silinder bergerak",
+            "I0.0 ON → Q0.0 OFF → KA1 ON → Silinder bergerak",
+            "Q0.0 ON → I0.0 ON → Solenoid OFF → Silinder bergerak",
+            "Sensor ON → I0.0 OFF → Q0.0 OFF → Solenoid ON",
+          ],
+        },
+        {
+          id: 3,
+          type: "pg",
+          visualHTML: FX2N_TABLE_VISUAL,
+          text: "PLC seri FX2N-32MR-ES/UL memiliki input dan output sejumlah...",
+          options: [
+            "8 input dan 8 output",
+            "16 input dan 16 output",
+            "24 input dan 24 output",
+            "32 input dan 32 output",
+            "64 input dan 64 output",
+          ],
+        },
+        {
+          id: 4,
+          type: "pg",
+          visualHTML: FX2N_TABLE_VISUAL,
+          text: "Seri PLC yang memiliki ukuran (dalam mm) 220 × 90 × 87 adalah...",
+          options: [
+            "FX2N-16MR-ES/UL",
+            "FX2N-32MT-ESS/UL",
+            "FX2N-48MR-ES/UL Sink/Source",
+            "FX2N-64MT-ESS/UL",
+            "FX2N-80MR-ES/UL Source",
+          ],
+        },
+        {
+          id: 5,
+          type: "pg",
+          visualHTML: FX2N_TABLE_VISUAL,
+          text: "Perhatikanlah daftar seri PLC berikut!<br>i. FX2N-16MR-ES/UL<br>ii. FX2N-32MR-ES/UL<br>iii. FX2N-48MR-ES/UL<br>iv. FX2N-64MR-ES/UL<br><br>Seri PLC yang memiliki berat lebih dari 650 gram adalah...",
+          options: [
+            "i, ii, iii",
+            "i dan iii",
+            "ii, iii, dan iv",
+            "iii dan iv",
+            "semua benar",
+          ],
+        },
+        {
+          id: 6,
+          type: "pg",
+          visualHTML: FX2N_TABLE_VISUAL,
+          text: "Sinta memiliki sebuah PLC seri FX2N-128MR-ES/UL dan ingin menyambungkannya dengan stop kontak di rumahnya yang bertegangan tidak stabil. Tegangan berikut masih aman digunakan untuk PLC tersebut, **kecuali**...",
+          options: ["86 VAC", "121,99 VAC", "192,56 VAC", "220 VAC", "277 VAC"],
+        },
+        {
+          id: 7,
+          type: "pg",
+          visualHTML: FX2N_TABLE_VISUAL,
+          text: "Jojo ingin membuat sebuah proyek dengan menggunakan PLC. Dalam perencanaan proyek tersebut dia membutuhkan:<br>• 3 Push Button, 1 Emergency Stop, 2 Sensor Proximity Kapasitif<br>• 6 Pilot Lamp, 2 Relay, 2 Kontaktor, 1 Solenoid Valve.<br><br>Ditinjau dari jumlah I/O, maka seri PLC yang paling tepat digunakan oleh Jojo adalah...",
+          options: [
+            "FX2N-16MR-ES/UL",
+            "FX2N-32MT-ESS/UL",
+            "FX2N-48MR-ES/UL Sink/Source",
+            "FX2N-64MT-ESS/UL",
+            "FX2N-80MR-ES/UL Source",
+          ],
+        },
+        {
+          id: 8,
+          type: "pg",
+          visualHTML: SOAL8_ANIMATED_VISUAL,
+          text: "Pernyataan berikut yang bernilai **BENAR** berdasarkan diagram ladder di atas adalah...",
+          options: [
+            "Jika PB1 ON, maka Q100.00 akan mati",
+            "Jika PB1 ON kemudian di-OFF-kan, maka Q100.01 akan tetap menyala",
+            "Jika PB1 ON dan PB2 OFF, maka Q100.00 akan mati",
+            "Q100.00 dan Q100.01 dapat menyala bersamaan dengan menemukan kombinasi yang tepat",
+            "Jika PB1 OFF dan PB2 ON, maka Q100.01 akan menyala",
+          ],
+        },
+        {
+          id: 9,
+          type: "pg",
+          text: "Berikut adalah tipe memori yang digunakan pada PLC, **kecuali**...",
+          options: ["Harddisk", "RAM", "ROM", "EEPROM", "PROM"],
+        },
+        {
+          id: 10,
+          type: "pg",
+          visualHTML: SOAL10_ANIMATED_VISUAL,
+          text: "Perhatikan dua skema Rangkaian A dan Rangkaian B pada gambar di atas! Pernyataan yang benar adalah...",
+          options: [
+            "A adalah OR dan B adalah AND",
+            "A dan B sama-sama AND",
+            "A merupakan AND, sedangkan B merupakan OR",
+            "A merupakan NOT, sedangkan B merupakan AND",
+            "keduanya merupakan NOT",
+          ],
+        },
+        {
+          id: 11,
+          type: "pg",
+          text: "Sebuah conveyor harus bekerja dengan ketentuan:<br>• Tombol START digunakan untuk menjalankan conveyor.<br>• Tombol STOP digunakan untuk menghentikan conveyor.<br>• Setelah START ditekan, motor harus tetap berjalan meskipun tombol START dilepas.<br>• STOP harus dapat memutus kerja motor.<br><br>Manakah dari penerapan prinsip kerja tersebut yang paling tepat?",
+          options: [
+            "Sistem tanpa pengunci dengan kontak seri tunggal",
+            "Sistem dengan kontak NC di paralel tombol START",
+            "Sistem Self-Holding (pengunci) kontak NO output di paralel tombol START serta kontak NC STOP di seri",
+            "Sistem Interlock dua arah tanpa tombol STOP",
+            "Sistem sequencing otomatis berbasis pewaktu digital",
+          ],
+        },
+        {
+          id: 12,
+          type: "pg",
+          visualHTML: SOAL12_ANIMATED_VISUAL,
+          text: "Perhatikan skema Diagram Ladder di atas:<br><br>Rangkaian yang meng-umpan-balikkan kontak output (100.00) secara paralel dengan tombol START dinamakan rangkaian...",
+          options: [
+            "AND",
+            "OR",
+            "Self-Holding",
+            "Interlock dua arah",
+            "Sequencing",
+          ],
+        },
+        {
+          id: 13,
+          type: "pg",
+          visualHTML: SOAL13_ANIMATED_VISUAL,
+          text: "Perhatikan sistem interlock motor Forward/Reverse di atas! Pada sistem interlock, apabila Forward (100.00) sedang ON, maka kontak NC (100.00) pada Rung Reverse akan...",
+          options: [
+            "Terputus / Terkunci (tidak dapat diaktifkan)",
+            "Menyala bersamaan secara otomatis",
+            "Mengubah tegangan menjadi 380V",
+            "Meningkatkan frekuensi CPU PLC",
+            "Menjadi kontak pengunci Self-Holding",
+          ],
+        },
+        {
+          id: 14,
+          type: "pg",
+          text: "Tujuan utama penerapan K3LH pada pekerjaan instalasi dan pemeliharaan PLC adalah...",
+          options: [
+            "mempercepat proses pemrograman",
+            "mencegah kecelakaan kerja dan kerusakan perangkat",
+            "meningkatkan kecepatan CPU PLC",
+            "mengurangi jumlah input PLC",
+            "meningkatkan kapasitas memori PLC",
+          ],
+        },
+        {
+          id: 15,
+          type: "pg",
+          visualHTML: SOAL15_ANIMATED_VISUAL,
+          text: "Berdasarkan indikator pada PLC Status Panel CP1E di atas, kondisi di mana <strong>PWR = ON (Hijau)</strong>, <strong>RUN = OFF</strong>, dan <strong>ERR/ALM = ON (Merah)</strong> mengindikasikan bahwa PLC mengalami...",
+          options: [
+            "Operasi normal",
+            "Fatal error / Gangguan sistem (Hardware/Program Fault)",
+            "Mode Monitor aktif",
+            "Komunikasi serial berjalan",
+            "Kondisi mati total (Power Loss)",
+          ],
+        },
+      ];
+    </script>
+  </body>
+</html>

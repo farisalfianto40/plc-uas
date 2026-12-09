@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bagian II: Uraian Konseptual</title>
+  </head>
+  <body>
+    <script>
+      // ==========================================
+      // VISUAL TEMPLATES BAGIAN II
+      // ==========================================
+
+      const SOAL19_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-code text-emerald-400 mr-1.5"></i> Ladder Diagram Latching / Self-Holding (Soal #19)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <svg viewBox="0 0 600 140" class="w-full h-auto bg-[#050811] rounded-xl border border-slate-900">
+            <line x1="8" y1="8" x2="8" y2="132" stroke="#00e5a3" stroke-width="5" stroke-linecap="round" />
+            <line x1="592" y1="8" x2="592" y2="132" stroke="#334155" stroke-width="4" />
+            <line x1="8" y1="35" x2="592" y2="35" stroke="#334155" stroke-width="2" />
+            
+            <line x1="50" y1="35" x2="50" y2="95" stroke="#334155" stroke-width="2" />
+            <line x1="50" y1="95" x2="220" y2="95" stroke="#334155" stroke-width="2" />
+            <line x1="220" y1="95" x2="220" y2="35" stroke="#334155" stroke-width="2" />
+
+            <g transform="translate(135, 35)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">0.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">START</text>
+            </g>
+
+            <g transform="translate(135, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">100.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">100.00</text>
+            </g>
+
+            <g transform="translate(330, 35)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">0.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">STOP</text>
+            </g>
+
+            <g transform="translate(520, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">OUT 100.00</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const SOAL20_ANIMATED_VISUAL = `
+        <div class="bg-[#080d1a] border border-slate-800 rounded-2xl p-4 mb-4 shadow-xl text-slate-100">
+          <div class="text-xs font-bold text-sky-400 tracking-wider mb-2 flex items-center justify-between border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i> Ladder Diagram Interlock Forward / Reverse (Soal #20)</span>
+            <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">CX-Programmer Mode</span>
+          </div>
+
+          <svg viewBox="0 0 600 130" class="w-full h-auto bg-[#050811] rounded-xl border border-slate-900">
+            <line x1="8" y1="8" x2="8" y2="122" stroke="#00e5a3" stroke-width="5" stroke-linecap="round" />
+            <line x1="592" y1="8" x2="592" y2="122" stroke="#334155" stroke-width="4" />
+
+            <line x1="8" y1="35" x2="592" y2="35" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 35)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">FWD</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">FWD</text>
+            </g>
+
+            <g transform="translate(250, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">100.01</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">/REV</text>
+            </g>
+
+            <g transform="translate(380, 35)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">STOP</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">/STOP</text>
+            </g>
+
+            <g transform="translate(520, 35)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.00</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">FORWARD</text>
+            </g>
+
+            <line x1="8" y1="95" x2="592" y2="95" stroke="#334155" stroke-width="2" />
+            <g transform="translate(100, 95)">
+              <rect x="-20" y="-22" width="40" height="14" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#60a5fa" text-anchor="middle">REV</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">REV</text>
+            </g>
+
+            <g transform="translate(250, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">100.00</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">/FWD</text>
+            </g>
+
+            <g transform="translate(380, 95)">
+              <rect x="-22" y="-22" width="44" height="14" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#f87171" text-anchor="middle">STOP</text>
+              <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="8" y1="-10" x2="8" y2="10" stroke="#f8fafc" stroke-width="2.5" />
+              <line x1="-10" y1="9" x2="10" y2="-9" stroke="#f87171" stroke-width="2" />
+              <rect x="-25" y="13" width="50" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">/STOP</text>
+            </g>
+
+            <g transform="translate(520, 95)">
+              <rect x="-24" y="-22" width="48" height="14" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+              <text x="0" y="-11" font-family="monospace" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">100.01</text>
+              <text x="0" y="4" font-family="monospace" font-size="14" font-weight="bold" fill="#00e5a3" text-anchor="middle">-( )</text>
+              <rect x="-30" y="13" width="60" height="14" rx="3" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="23" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8" text-anchor="middle">REVERSE</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      // DATASET BAGIAN II: URAIAN KONSEPTUAL (#16 - #22)
+      window.bagian2Data = [
+        {
+          id: 16,
+          type: "uraian",
+          text: "Jelaskan prinsip kerja dari siklus scan (Scan Cycle) pada Programmable Logic Controller (PLC) yang meliputi tiga tahap utama: Read Inputs, Execute Program, dan Write Outputs!",
+        },
+        {
+          id: 17,
+          type: "uraian",
+          text: "Bandingkan karakteristik utama antara sistem kontrol berbasis relay konvensional dan sistem Programmable Logic Controller (PLC)!",
+        },
+        {
+          id: 18,
+          type: "uraian",
+          text: "Mengapa sebuah sistem kontrol otomatis industri dianjurkan menggunakan Relay Perantara (Interface Relay) sebelum sinyal output PLC dihubungkan langsung ke beban induktif tinggi seperti Solenoid Valve besar atau Kontaktor Magnetik?",
+        },
+        {
+          id: 19,
+          type: "uraian",
+          visualHTML: SOAL19_ANIMATED_VISUAL,
+          text: "Jelaskan cara kerja pengunci mandiri (Self-Holding / Latching) pada diagram ladder di atas ketika tombol START ditekan sekejap lalu dilepas kembali!",
+        },
+        {
+          id: 20,
+          type: "uraian",
+          visualHTML: SOAL20_ANIMATED_VISUAL,
+          text: "Analisislah fungsi keamanan kontak NC /REV dan /FWD pada diagram ladder interlock motor 3-fase Forward/Reverse di atas!",
+        },
+        {
+          id: 21,
+          type: "uraian",
+          text: "Jelaskan perbedaan mendasar antara instruksi Timer dan Counter dalam aplikasi kontrol otomatisasi!",
+        },
+        {
+          id: 22,
+          type: "uraian",
+          text: "Sebutkan dan jelaskan langkah-langkah standar Prosedur Keselamatan Kerja (K3LH) sebelum melakukan pengkabelan terminal Input/Output pada panel PLC!",
+        },
+      ];
+    </script>
+  </body>
+</html>

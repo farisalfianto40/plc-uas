@@ -1,0 +1,1742 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Soal no 23 - Penyemprotan Cat Cover Mobil (PLC Simulation)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .font-mono-digital {
+        font-family: "Share Tech Mono", monospace;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+
+      /* Animasi Hembusan Cat Spray Fine Mist */
+      @keyframes sprayParticles {
+        0% {
+          opacity: 0.4;
+          transform: scale(0.96, 0.95);
+        }
+        50% {
+          opacity: 0.95;
+          transform: scale(1.03, 1.05);
+        }
+        100% {
+          opacity: 0.4;
+          transform: scale(0.96, 0.95);
+        }
+      }
+      .spray-active {
+        animation: sprayParticles 0.12s infinite ease-in-out;
+        transform-origin: top center;
+      }
+
+      /* Pola Latar Grid Pabrik Cerah */
+      .factory-grid {
+        background-color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden"
+  >
+    <!-- HEADER / NAVIGATION BAR -->
+    <header
+      class="bg-blue-600 text-white sticky top-0 z-50 border-b border-blue-700 shadow-md"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <!-- LOGO & JUDUL -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-white text-blue-600 flex items-center justify-center font-black text-lg shadow-md shrink-0"
+          >
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div>
+            <h1
+              class="text-sm sm:text-base font-black text-white leading-tight mt-0.5"
+            >
+              UAS - XI Teknik Mekatronika SMK SMTI Yogyakarta
+            </h1>
+          </div>
+        </div>
+
+        <!-- TOMBOL KEMBALI (BACK TO INDEX) -->
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white text-xs font-bold rounded-xl border border-blue-500/50 shadow-sm transition-all"
+        >
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          <span>Kembali</span>
+        </a>
+      </div>
+
+      <!-- TOP PROGRESS BAR -->
+      <div class="w-full bg-blue-900/40 h-1.5">
+        <div
+          id="exam-progress-bar"
+          class="bg-sky-300 h-full w-0 transition-all duration-300"
+        ></div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="p-2 sm:p-4 max-w-6xl mx-auto w-full space-y-3 sm:space-y-4">
+      <!-- HEADER STUDI KASUS -->
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span
+            class="text-[9px] font-extrabold bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded uppercase tracking-wider"
+          >
+            soal no 23 OTOMASI INDUSTRI
+          </span>
+        </div>
+        <h1 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">
+          Sistem Penyemprotan Cat Cover Mobil Otomatis (Auto Spray Painting
+          Line)
+        </h1>
+      </div>
+
+      <!-- SECTION 1: DESKRIPSI SOAL & ATURAN LOGIKA -->
+      <section
+        class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-5 space-y-3"
+      >
+        <div class="flex items-start gap-3">
+          <div
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 text-xs sm:text-sm shadow-md mt-0.5"
+          >
+            <i class="fa-solid fa-spray-can"></i>
+          </div>
+          <div>
+            <h2 class="text-xs sm:text-base font-extrabold text-slate-900">
+              Deskripsi Kasus Industri: Otomasi Spray Painting
+            </h2>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium">
+              Sistem Penyemprot Cat dengan Interlock Keselamatan Dua Sensor
+              (Logika Seri / AND)
+            </p>
+          </div>
+        </div>
+
+        <p class="text-[11px] sm:text-sm text-slate-700 leading-relaxed">
+          Alat penyemprot cat (<span
+            class="font-mono text-emerald-700 font-bold"
+            >SPRAY_GUN 100.00</span
+          >) HANYA boleh aktif jika dua kondisi keselamatan terpenuhi secara
+          bersamaan (Logika Seri / AND). Susun logika diagram tangga pada editor
+          di bawah!
+        </p>
+
+        <div
+          class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 sm:p-3 text-xs text-rose-950 space-y-1.5"
+        >
+          <p class="font-bold flex items-center gap-1.5 text-[11px] sm:text-xs">
+            <i class="fa-solid fa-list-check text-rose-600"></i> Aturan
+            Pengoperasian Mesin:
+          </p>
+          <ul
+            class="list-disc list-inside space-y-1 text-[10.5px] sm:text-[11.5px] pl-0.5"
+          >
+            <li>
+              Sensor Proximity Cover Mobil (<span class="font-mono font-bold"
+                >SENS_COVER 0.00</span
+              >) mendeteksi keberadaan cover mobil tepat di bawah spray nozzle.
+            </li>
+            <li>
+              Sensor Level Tangki Cat (<span class="font-mono font-bold"
+                >SENS_LEVEL 0.01</span
+              >) bernilai HIGH (ON) hanya jika volume tangki cat &gt; 30%.
+            </li>
+            <li>
+              <strong>Penting:</strong> Perhatikan jenis kontak (<strong
+                >NO</strong
+              >
+              / <strong>NC</strong>). Penggunaan kontak NC yang salah akan
+              menyebabkan spray menyemprot saat tidak ada mobil!
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tabel Alokasi I/O -->
+        <div class="overflow-x-auto pt-1">
+          <table
+            class="w-full text-left text-[10px] sm:text-[11px] border border-slate-200 rounded-lg overflow-hidden"
+          >
+            <thead
+              class="bg-slate-900 text-white font-bold text-[9px] sm:text-[10px] uppercase"
+            >
+              <tr>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Tipe</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Nama Simbol</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Alamat PLC</th>
+                <th class="py-1.5 px-2.5 sm:py-2 sm:px-3">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-slate-200 font-mono text-[9.5px] sm:text-[10.5px]"
+            >
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-sky-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SENS_COVER
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-indigo-600 font-bold"
+                >
+                  0.00
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Sensor Deteksi Cover Mobil (NO)
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-sky-600"
+                >
+                  INPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SENS_LEVEL
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-indigo-600 font-bold"
+                >
+                  0.01
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Sensor Level Tangki Cat (ON saat &gt; 30%)
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans font-bold text-emerald-600"
+                >
+                  OUTPUT
+                </td>
+                <td class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-bold">
+                  SPRAY_GUN
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 text-emerald-600 font-bold"
+                >
+                  100.00
+                </td>
+                <td
+                  class="py-1.5 px-2.5 sm:py-2 sm:px-3 font-sans text-slate-600"
+                >
+                  Alat Penyemprot Cat (Solenoid Spray Actuator)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ANIMASI INTERAKTIF STASIUN SPRAY PAINTING (REALISTIC COVERED CAR SILHOUETTE) -->
+      <section
+        class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-xs space-y-3"
+      >
+        <div
+          class="flex items-center justify-between border-b border-slate-100 pb-2"
+        >
+          <div class="flex items-center gap-2">
+            <i
+              class="fa-solid fa-car-side text-rose-600 text-xs sm:text-sm"
+            ></i>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">
+              Simulasi Fisik Conveyor Cover Mobil Real-Time
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span
+              id="badge-sim-status"
+              class="text-[9px] font-mono bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold border border-amber-200"
+            >
+              Conveyor Idle
+            </span>
+          </div>
+        </div>
+
+        <!-- ANIMASI SVG MESIN SPRAY PAINTING - VISUAL MOBIL REALISTIS -->
+        <div
+          class="factory-grid rounded-xl border border-slate-300 p-2 overflow-hidden shadow-inner flex flex-col items-center justify-center relative"
+        >
+          <svg
+            width="100%"
+            height="230"
+            viewBox="0 0 450 230"
+            class="select-none w-full h-auto max-w-[600px]"
+          >
+            <defs>
+              <!-- Gradient Cairan Cat Tangki -->
+              <linearGradient id="paintLiquidGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="50%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#be123c" />
+              </linearGradient>
+
+              <!-- Gradient Semprotan Cat Fine Mist -->
+              <linearGradient id="sprayMistGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#fb7185" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.05" />
+              </linearGradient>
+
+              <!-- Gradient Cover Mobil Setelah Disemprot (Red Metallic Finish) -->
+              <linearGradient id="carPaintedGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fda4af" />
+                <stop offset="25%" stop-color="#f43f5e" />
+                <stop offset="70%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#881337" />
+              </linearGradient>
+
+              <!-- Gradient Cover Mobil Polos Unpainted (Kain Silver/Gray Metal) -->
+              <linearGradient id="carCoverGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="20%" stop-color="#e2e8f0" />
+                <stop offset="65%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <!-- Shadow Mobil -->
+              <filter
+                id="dropShadow"
+                x="-10%"
+                y="-10%"
+                width="120%"
+                height="120%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="4"
+                  stdDeviation="3"
+                  flood-color="#0f172a"
+                  flood-opacity="0.2"
+                />
+              </filter>
+            </defs>
+
+            <!-- Penyangga Frame Industri Spray Gun -->
+            <rect x="180" y="10" width="90" height="8" fill="#475569" rx="2" />
+            <line
+              x1="225"
+              y1="18"
+              x2="225"
+              y2="35"
+              stroke="#64748b"
+              stroke-width="6"
+            />
+
+            <!-- Tangki Cat Atas -->
+            <rect
+              x="160"
+              y="22"
+              width="130"
+              height="45"
+              rx="6"
+              fill="#ffffff"
+              stroke="#334155"
+              stroke-width="2.5"
+              filter="url(#dropShadow)"
+            />
+            <!-- Indikator Level Cairan Cat -->
+            <rect
+              id="phys-liquid-level"
+              x="164"
+              y="32"
+              width="122"
+              height="30"
+              rx="3"
+              fill="url(#paintLiquidGrad)"
+            />
+            <!-- Kaca Duga (Sight Glass) Tangki -->
+            <rect
+              x="272"
+              y="27"
+              width="10"
+              height="35"
+              rx="2"
+              fill="#e2e8f0"
+              stroke="#475569"
+              stroke-width="1"
+            />
+            <!-- Garis Batas Interlock 30% -->
+            <line
+              x1="164"
+              y1="53"
+              x2="286"
+              y2="53"
+              stroke="#d97706"
+              stroke-width="1.5"
+              stroke-dasharray="3 2"
+            />
+            <text
+              x="220"
+              y="40"
+              text-anchor="middle"
+              fill="#ffffff"
+              class="text-[9px] font-mono font-extrabold tracking-wider"
+              style="text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.6)"
+            >
+              TANGKI CAT
+            </text>
+
+            <!-- Sensor Level Tangki Cat LED (0.01) -->
+            <g transform="translate(262, 14)">
+              <rect x="0" y="0" width="28" height="14" rx="3" fill="#1e293b" />
+              <circle
+                id="phys-sens-level-led"
+                cx="7"
+                cy="7"
+                r="4"
+                fill="#ef4444"
+                stroke="#ffffff"
+                stroke-width="1"
+              />
+              <text
+                x="14"
+                y="10"
+                fill="#ffffff"
+                class="text-[7px] font-mono font-bold"
+              >
+                0.01
+              </text>
+            </g>
+
+            <!-- Robotic Spray Gun Actuator & Nozzle -->
+            <g transform="translate(202, 67)">
+              <rect
+                x="0"
+                y="0"
+                width="46"
+                height="24"
+                rx="4"
+                fill="#1e293b"
+                stroke="#475569"
+                stroke-width="1.5"
+              />
+              <text
+                x="23"
+                y="14"
+                text-anchor="middle"
+                fill="#ffffff"
+                class="text-[8px] font-mono font-bold"
+              >
+                SPRAY
+              </text>
+              <path
+                d="M 16 24 L 30 24 L 27 34 L 19 34 Z"
+                fill="#94a3b8"
+                stroke="#334155"
+                stroke-width="1"
+              />
+              <rect x="20" y="34" width="6" height="3" fill="#0f172a" />
+              <circle
+                id="phys-spray-led"
+                cx="39"
+                cy="8"
+                r="3.5"
+                fill="#ef4444"
+                stroke="#ffffff"
+                stroke-width="1"
+              />
+            </g>
+
+            <!-- Hembusan Cat Spray Fine Mist (Aktif saat Output 100.00 ON) -->
+            <g id="phys-spray-cone" opacity="0">
+              <polygon
+                points="225,104 150,170 300,170"
+                fill="url(#sprayMistGrad)"
+              />
+              <polygon
+                points="225,104 180,170 270,170"
+                fill="url(#sprayMistGrad)"
+                opacity="0.8"
+              />
+            </g>
+
+            <!-- Bracket Sensor Proximity Mobil (0.00) -->
+            <g transform="translate(185, 148)">
+              <rect x="0" y="0" width="12" height="18" fill="#334155" rx="2" />
+              <line
+                id="phys-sensor-beam"
+                x1="6"
+                y1="0"
+                x2="6"
+                y2="-25"
+                stroke="#f59e0b"
+                stroke-width="1.5"
+                stroke-dasharray="2 2"
+                opacity="0.4"
+              />
+              <circle
+                id="phys-sens-cover-led"
+                cx="6"
+                cy="9"
+                r="4"
+                fill="#ef4444"
+                stroke="#ffffff"
+                stroke-width="1"
+              />
+              <text
+                x="6"
+                y="26"
+                text-anchor="middle"
+                fill="#334155"
+                class="text-[8px] font-mono font-bold"
+              >
+                0.00
+              </text>
+            </g>
+
+            <!-- Conveyor Belt Assembly -->
+            <rect
+              x="10"
+              y="170"
+              width="430"
+              height="14"
+              fill="#334155"
+              rx="3"
+              filter="url(#dropShadow)"
+            />
+            <rect
+              x="12"
+              y="172"
+              width="426"
+              height="10"
+              fill="#1e293b"
+              rx="2"
+            />
+            <!-- Roller Wheel Animation -->
+            <circle cx="25" cy="177" r="4" fill="#94a3b8" />
+            <circle cx="225" cy="177" r="4" fill="#94a3b8" />
+            <circle cx="425" cy="177" r="4" fill="#94a3b8" />
+
+            <!-- ==================================================================== -->
+            <!-- OBJEK KERANGKA CASIS MOBIL (SPACEFRAME CHASSIS SILHOUETTE) -->
+            <!-- ==================================================================== -->
+            <g
+              id="phys-car-group"
+              transform="translate(-180, 118)"
+              filter="url(#dropShadow)"
+            >
+              <!-- Roda Mobil -->
+              <g fill="#0f172a">
+                <circle cx="44" cy="49" r="10" />
+                <circle cx="44" cy="49" r="5" fill="#64748b" />
+                <circle cx="140" cy="49" r="10" />
+                <circle cx="140" cy="49" r="5" fill="#64748b" />
+              </g>
+
+              <!-- KERANGKA UTAMA CASIS (PIPA TUBE STRUCTURAL FRAME) -->
+              <g
+                stroke="#475569"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <!-- Garis Utama / Profil Casis -->
+                <path
+                  d="M 5 48 H 31 A 13 13 0 0 1 57 48 H 127 A 13 13 0 0 1 153 48 H 180"
+                />
+                <path
+                  d="M 10 44 L 25 36 L 55 33 L 85 14 L 125 14 L 155 34 L 178 44"
+                />
+
+                <!-- Pipa Penguat Silang Casis (Roll Cage & Support Pillars) -->
+                <line x1="25" y1="36" x2="31" y2="48" />
+                <line x1="55" y1="33" x2="57" y2="48" />
+                <line x1="55" y1="33" x2="85" y2="14" />
+                <line x1="85" y1="14" x2="88" y2="48" />
+                <line x1="125" y1="14" x2="127" y2="48" />
+                <line x1="125" y1="14" x2="155" y2="34" />
+                <line x1="155" y1="34" x2="153" y2="48" />
+
+                <!-- Struktur Penguat Sasis Bawah (Floor Bracing) -->
+                <line x1="31" y1="48" x2="88" y2="48" />
+                <line x1="88" y1="48" x2="153" y2="48" />
+                <line
+                  x1="57"
+                  y1="48"
+                  x2="85"
+                  y2="14"
+                  stroke-dasharray="2 2"
+                  stroke-width="1.5"
+                />
+                <line
+                  x1="127"
+                  y1="48"
+                  x2="85"
+                  y2="14"
+                  stroke-dasharray="2 2"
+                  stroke-width="1.5"
+                />
+              </g>
+
+              <!-- Joint/Sambungan Las Kerangka (Node Points) -->
+              <g fill="#94a3b8">
+                <circle cx="25" cy="36" r="2" />
+                <circle cx="55" cy="33" r="2" />
+                <circle cx="85" cy="14" r="2" />
+                <circle cx="125" cy="14" r="2" />
+                <circle cx="155" cy="34" r="2" />
+                <circle cx="57" cy="48" r="2" />
+                <circle cx="88" cy="48" r="2" />
+                <circle cx="127" cy="48" r="2" />
+              </g>
+
+              <!-- LAPISAN CAT SPRAY MERAH GLOSSY PADA PIPAS CASIS -->
+              <g
+                id="phys-car-paint-layer"
+                stroke="url(#carPaintedGrad)"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+                opacity="0"
+              >
+                <!-- Garis Kerangka yang Ikut Ter-Cat -->
+                <path
+                  d="M 5 48 H 31 A 13 13 0 0 1 57 48 H 127 A 13 13 0 0 1 153 48 H 180"
+                />
+                <path
+                  d="M 10 44 L 25 36 L 55 33 L 85 14 L 125 14 L 155 34 L 178 44"
+                />
+                <line x1="25" y1="36" x2="31" y2="48" />
+                <line x1="55" y1="33" x2="57" y2="48" />
+                <line x1="55" y1="33" x2="85" y2="14" />
+                <line x1="85" y1="14" x2="88" y2="48" />
+                <line x1="125" y1="14" x2="127" y2="48" />
+                <line x1="125" y1="14" x2="155" y2="34" />
+                <line x1="155" y1="34" x2="153" y2="48" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- KONTROL ATUR LEVEL CAT TANGKI (SLIDER) -->
+        <div
+          class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 max-w-md mx-auto w-full shadow-2xs"
+        >
+          <div
+            class="flex items-center justify-between text-xs font-bold text-slate-700"
+          >
+            <label for="slider-tank-level" class="flex items-center gap-1.5">
+              <i class="fa-solid fa-fill-drip text-rose-600"></i> Level Tangki
+              Cat (SENS_LEVEL 0.01):
+            </label>
+            <span
+              id="lbl-tank-level-val"
+              class="font-mono text-rose-700 font-extrabold text-xs"
+              >60%</span
+            >
+          </div>
+          <input
+            type="range"
+            id="slider-tank-level"
+            min="0"
+            max="100"
+            value="60"
+            oninput="onTankLevelChange(this.value)"
+            class="w-full accent-rose-600 cursor-pointer h-2 bg-slate-200 rounded-lg appearance-none"
+          />
+          <div class="flex justify-between text-[9px] font-mono text-slate-500">
+            <span>0% (Kosong)</span>
+            <span class="font-bold text-amber-600"
+              >Batas Interlock (&gt; 30%)</span
+            >
+            <span>100% (Penuh)</span>
+          </div>
+        </div>
+
+        <!-- TOMBOL KONTROL SIMULASI OTOMATIS -->
+        <div class="flex items-center justify-center gap-2">
+          <button
+            onclick="toggleConveyorRun()"
+            id="btn-run-conveyor"
+            class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
+          >
+            <i id="icon-run-conveyor" class="fa-solid fa-play"></i>
+            <span id="lbl-run-conveyor">Jalankan Conveyor Cover Mobil</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EDITOR LADDER INTERAKTIF (CX-PROGRAMMER STYLE) -->
+      <section
+        class="bg-white rounded-2xl border border-slate-200 shadow-xs p-2.5 sm:p-4 space-y-3"
+      >
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"
+        >
+          <div class="flex items-center gap-2">
+            <i
+              class="fa-solid fa-laptop-code text-indigo-600 text-xs sm:text-sm"
+            ></i>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-800">
+              CX-Programmer Interactive Ladder Editor
+            </h2>
+          </div>
+
+          <!-- FITUR MODUS OPERASI PLC (RUN / STOP PROGRAM) -->
+          <div class="flex items-center gap-2">
+            <span
+              id="plc-mode-badge"
+              class="text-[9px] font-mono bg-red-100 text-red-800 px-2 py-0.5 rounded-full font-extrabold border border-red-300"
+            >
+              PLC: STOP MODE
+            </span>
+            <div
+              class="flex items-center bg-slate-200 p-0.5 rounded-lg border border-slate-300"
+            >
+              <button
+                id="btn-plc-run"
+                onclick="setPlcMode('RUN')"
+                class="px-2.5 py-1 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95"
+              >
+                <i class="fa-solid fa-play text-[8px] text-emerald-600"></i> RUN
+              </button>
+              <button
+                id="btn-plc-stop"
+                onclick="setPlcMode('STOP')"
+                class="px-2.5 py-1 bg-red-600 text-white rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+              >
+                <i class="fa-solid fa-square text-[8px]"></i> STOP
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLBAR PEMILIHAN KOMPONEN -->
+        <div
+          class="bg-slate-50 p-2 sm:p-2.5 rounded-xl border border-slate-200 space-y-2"
+        >
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              onclick="selectTool('NO')"
+              id="tool-NO"
+              class="tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-indigo-600 font-black">┤ ├</span> NO
+            </button>
+            <button
+              onclick="selectTool('NC')"
+              id="tool-NC"
+              class="tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-indigo-600 font-black">┤/├</span> NC
+            </button>
+            <button
+              onclick="selectTool('COIL')"
+              id="tool-COIL"
+              class="tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-emerald-600 font-black">-( )-</span> Coil
+            </button>
+            <button
+              onclick="selectTool('WIRE_H')"
+              id="tool-WIRE_H"
+              class="tool-btn px-2.5 py-1.5 bg-sky-600 border border-sky-600 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-white transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="font-black">──</span> Wire Horiz
+            </button>
+            <button
+              onclick="selectTool('WIRE_V')"
+              id="tool-WIRE_V"
+              class="tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <span class="text-indigo-600 font-black">│</span> Wire Vertikal
+            </button>
+            <button
+              onclick="selectTool('DELETE')"
+              id="tool-DELETE"
+              class="tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-red-600 hover:bg-red-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs"
+            >
+              <i class="fa-solid fa-trash text-[9px]"></i> Hapus
+            </button>
+          </div>
+
+          <!-- BANNER INFORMASI TOOL AKTIF -->
+          <div
+            class="flex items-center justify-between pt-1 text-[10px] sm:text-[11px] bg-sky-50/70 p-1.5 sm:p-2 rounded-lg border border-sky-100"
+          >
+            <div
+              id="tool-status-hint"
+              class="text-sky-900 font-medium flex items-center gap-1 truncate mr-1"
+            >
+              <i class="fa-solid fa-thumbtack text-sky-600 shrink-0"></i>
+              <span class="truncate"
+                >Alat: Wire Horizontal (──). Klik sel grid untuk
+                menempelkan.</span
+              >
+            </div>
+            <button
+              onclick="deselectTool()"
+              id="btn-cancel-tool"
+              class="px-2 py-0.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-md text-[9px] sm:text-[10px] font-bold shrink-0 transition-all"
+            >
+              Reset Tool
+            </button>
+          </div>
+        </div>
+
+        <!-- ACTION CONTROL WORKSPACE -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+            <button
+              onclick="addRung()"
+              class="flex-1 sm:flex-none px-2.5 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-[10px] sm:text-xs font-bold transition-all shadow-2xs active:scale-95"
+            >
+              + Tambah Rung
+            </button>
+            <button
+              onclick="resetWorkspace()"
+              class="flex-1 sm:flex-none px-2.5 py-1.5 bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 rounded-xl text-[10px] sm:text-xs font-bold transition-all active:scale-95"
+            >
+              Reset Workspace
+            </button>
+          </div>
+        </div>
+
+        <!-- WORKSPACE GRID WORK AREA -->
+        <div
+          id="workspace-container"
+          class="space-y-3 bg-slate-50/50 p-1 sm:p-2 border border-slate-200 rounded-xl w-full"
+        >
+          <!-- Render Rung oleh JS -->
+        </div>
+
+        <!-- RESULT LOG FEEDBACK TERMINAL -->
+        <div
+          id="user-test-result"
+          class="p-2.5 rounded-xl bg-slate-900 text-sky-400 font-mono text-[10px] sm:text-[11px] border border-slate-800 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-terminal text-xs text-sky-400 shrink-0"></i>
+          <span
+            >Workspace siap. Ubah PLC ke mode RUN untuk mulai scan logika.</span
+          >
+        </div>
+      </section>
+
+      <!-- MODAL SETTING ALAMAT KOMPONEN -->
+      <div
+        id="modal-setting"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3"
+      >
+        <div
+          class="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 border border-slate-200 shadow-2xl space-y-4 animate-in fade-in zoom-in duration-150"
+        >
+          <div>
+            <h3
+              id="modal-title"
+              class="text-sm sm:text-base font-extrabold text-sky-700"
+            >
+              Setting Alamat Komponen
+            </h3>
+            <p
+              id="modal-subtitle"
+              class="text-[11px] text-slate-500 font-medium"
+            >
+              Pilih Alamat Sesuai Alokasi I/O Spray Painting Line:
+            </p>
+          </div>
+
+          <!-- INSTANT PRESETS GRID -->
+          <div class="grid grid-cols-2 gap-2" id="preset-buttons-container">
+            <button
+              type="button"
+              onclick="applyPreset('0.00', 'SENS_COVER')"
+              class="preset-btn text-left p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition-all"
+            >
+              <div class="font-mono font-bold text-sky-700 text-xs">0.00</div>
+              <div class="text-[10px] font-bold text-slate-700">
+                SENS_COVER (NO/NC)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('0.01', 'SENS_LEVEL')"
+              class="preset-btn text-left p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition-all"
+            >
+              <div class="font-mono font-bold text-sky-700 text-xs">0.01</div>
+              <div class="text-[10px] font-bold text-slate-700">
+                SENS_LEVEL (NO/NC)
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="applyPreset('100.00', 'SPRAY_GUN')"
+              class="preset-btn text-left p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 transition-all col-span-2"
+            >
+              <div class="font-mono font-bold text-emerald-700 text-xs">
+                100.00
+              </div>
+              <div class="text-[10px] font-bold text-slate-700">
+                SPRAY_GUN (COIL)
+              </div>
+            </button>
+          </div>
+
+          <div class="border-t border-dashed border-slate-200"></div>
+
+          <!-- CUSTOM INPUT FORM -->
+          <div class="space-y-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-1"
+                >Alamat Custom:</label
+              >
+              <input
+                type="text"
+                id="modal-custom-addr"
+                placeholder="Contoh: 0.00"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-1"
+                >Label Simbol:</label
+              >
+              <input
+                type="text"
+                id="modal-custom-label"
+                placeholder="Contoh: SENS_COVER"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- MODAL ACTIONS -->
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button
+              onclick="closeModal()"
+              class="px-3.5 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl transition-all"
+            >
+              Batal
+            </button>
+            <button
+              onclick="saveModalSetting()"
+              class="px-4 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs"
+            >
+              Simpan
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- JAVASCRIPT ENGINE SIMULASI REAL-TIME -->
+    <script>
+      const NUM_COLS = 7;
+
+      // Status Real-Time Hardware I/O
+      let sensCover = false;
+      let sensLevel = true;
+      let tankLevelPercent = 60;
+      let sprayOutputState = false;
+
+      // Status Mode PLC
+      let plcMode = "STOP";
+
+      // Status Animasi Conveyor
+      let isConveyorRunning = false;
+      let carX = -180;
+      let paintOpacity = 0;
+      let animFrameId = null;
+
+      // Data Rangkaian Grid Ladder Diagram
+      let rungs = [
+        {
+          id: Date.now(),
+          rows: [
+            Array.from({ length: NUM_COLS }, () => ({
+              type: "EMPTY",
+              address: "",
+              label: "",
+              vWire: false,
+            })),
+          ],
+        },
+      ];
+
+      let selectedTool = "WIRE_H";
+      let pendingCellTarget = null;
+
+      // =========================================================
+      // ENGINE EVALUASI SCAN LOGIKA LADDER (REAL-TIME SCAN PLC)
+      // Evaluasi ketat NO vs NC dan Alamat I/O
+      // =========================================================
+      function evaluateRungGrid(rung) {
+        const numRows = rung.rows.length;
+        const numCols = NUM_COLS;
+
+        let energizedNodes = Array.from({ length: numRows }, () =>
+          Array(numCols + 1).fill(false),
+        );
+
+        if (plcMode === "RUN") {
+          for (let r = 0; r < numRows; r++) {
+            energizedNodes[r][0] = true;
+          }
+        }
+
+        function cellConducts(r, c) {
+          const cell = rung.rows[r][c];
+          if (!cell || cell.type === "EMPTY") return false;
+          if (cell.type === "WIRE_H") return true;
+
+          const addr = (cell.address || "").trim();
+          const lbl = (cell.label || "").toUpperCase();
+
+          // Evaluasi SENS_COVER (0.00) & SENS_LEVEL (0.01)
+          let hardwareState = false;
+          if (addr === "0.00" || lbl.includes("COVER")) {
+            hardwareState = sensCover;
+          } else if (addr === "0.01" || lbl.includes("LEVEL")) {
+            hardwareState = sensLevel;
+          } else {
+            hardwareState = false;
+          }
+
+          if (cell.type === "NO") {
+            return hardwareState === true;
+          }
+          if (cell.type === "NC") {
+            return hardwareState === false; // NC menghantarkan listrik saat input OFF
+          }
+          if (cell.type === "COIL") return true;
+          return false;
+        }
+
+        let changed = true;
+        let iter = 0;
+        const maxIter = numRows * numCols * 4;
+
+        while (changed && iter < maxIter) {
+          changed = false;
+          iter++;
+
+          for (let r = 0; r < numRows; r++) {
+            for (let c = 0; c <= numCols; c++) {
+              if (!energizedNodes[r][c]) continue;
+
+              if (c < numCols && cellConducts(r, c)) {
+                if (!energizedNodes[r][c + 1]) {
+                  energizedNodes[r][c + 1] = true;
+                  changed = true;
+                }
+              }
+
+              if (c > 0 && cellConducts(r, c - 1)) {
+                if (!energizedNodes[r][c - 1]) {
+                  energizedNodes[r][c - 1] = true;
+                  changed = true;
+                }
+              }
+
+              if (r > 0 && c > 0) {
+                if (rung.rows[r][c - 1] && rung.rows[r][c - 1].vWire) {
+                  if (!energizedNodes[r - 1][c]) {
+                    energizedNodes[r - 1][c] = true;
+                    changed = true;
+                  }
+                }
+              }
+
+              if (r < numRows - 1 && c > 0) {
+                if (rung.rows[r + 1][c - 1] && rung.rows[r + 1][c - 1].vWire) {
+                  if (!energizedNodes[r + 1][c]) {
+                    energizedNodes[r + 1][c] = true;
+                    changed = true;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        return energizedNodes;
+      }
+
+      function updatePlcOutputs() {
+        if (plcMode !== "RUN") {
+          sprayOutputState = false;
+          return;
+        }
+
+        let isCoilOn = false;
+        rungs.forEach((rung) => {
+          const energizedGrid = evaluateRungGrid(rung);
+          for (let r = 0; r < rung.rows.length; r++) {
+            for (let c = 0; c < NUM_COLS; c++) {
+              const cell = rung.rows[r][c];
+              const addr = (cell.address || "").trim();
+              const lbl = (cell.label || "").toUpperCase();
+              if (
+                cell.type === "COIL" &&
+                (addr === "100.00" || lbl.includes("SPRAY"))
+              ) {
+                if (energizedGrid[r][c]) {
+                  isCoilOn = true;
+                }
+              }
+            }
+          }
+        });
+
+        sprayOutputState = isCoilOn;
+      }
+
+      // =========================================================
+      // SIMULASI CONVEYOR LOOP (ANIMASI FISIK REAL-TIME)
+      // =========================================================
+      function animateConveyorLoop() {
+        if (!isConveyorRunning) return;
+
+        // Posisi Bodi Mobil tepat berada di bawah Nozzle Spray (X: 30 hingga 230)
+        const isCoverUnderNozzle = carX >= 30 && carX <= 220;
+        sensCover = isCoverUnderNozzle;
+        sensLevel = tankLevelPercent > 30; // Interlock Level Tangki Cat > 30%
+
+        // Jalankan Scan Logika PLC
+        updatePlcOutputs();
+
+        // Jika Output Spray Aktif dan Tangki Ada Cat -> Lakukan Pengecatan
+        if (sprayOutputState && sensLevel) {
+          if (isCoverUnderNozzle) {
+            if (paintOpacity < 0.98) {
+              paintOpacity += 0.02; // Bertambah merah saat disemprot
+            }
+          }
+        }
+
+        // Pergerakan Conveyor Continuous
+        carX += 0.75;
+
+        // Reset mobil setelah keluar dari conveyor
+        if (carX > 420) {
+          carX = -180;
+          paintOpacity = 0;
+        }
+
+        updatePhysicalDisplay();
+        animFrameId = requestAnimationFrame(animateConveyorLoop);
+      }
+
+      function updatePhysicalDisplay() {
+        const led0 = document.getElementById("phys-sens-cover-led");
+        const led1 = document.getElementById("phys-sens-level-led");
+        const ledSpray = document.getElementById("phys-spray-led");
+        const sprayCone = document.getElementById("phys-spray-cone");
+        const carGroup = document.getElementById("phys-car-group");
+        const carPaintLayer = document.getElementById("phys-car-paint-layer");
+        const liquidLevelRect = document.getElementById("phys-liquid-level");
+        const sensorBeam = document.getElementById("phys-sensor-beam");
+
+        if (!led0 || !led1 || !ledSpray) return;
+
+        // Visualisasi Level Cat Tangki
+        const maxFillHeight = 35;
+        const currentHeight = (tankLevelPercent / 100) * maxFillHeight;
+        const liquidY = 57 - currentHeight;
+        liquidLevelRect.setAttribute("y", liquidY);
+        liquidLevelRect.setAttribute("height", currentHeight);
+
+        // Visualisasi Pergerakan & Pengecatan Mobil
+        carGroup.setAttribute("transform", `translate(${carX}, 118)`);
+        carPaintLayer.setAttribute("opacity", paintOpacity.toFixed(2));
+
+        // Visual LED Indicator Sensor Hardware
+        led0.setAttribute("fill", sensCover ? "#10b981" : "#ef4444");
+        led1.setAttribute("fill", sensLevel ? "#10b981" : "#ef4444");
+        ledSpray.setAttribute("fill", sprayOutputState ? "#10b981" : "#ef4444");
+
+        if (sensorBeam) {
+          sensorBeam.setAttribute("opacity", sensCover ? "1" : "0.3");
+          sensorBeam.setAttribute("stroke", sensCover ? "#10b981" : "#f59e0b");
+        }
+
+        // Visual Hembusan Cat Spray
+        if (sprayOutputState && sensLevel) {
+          sprayCone.setAttribute("opacity", "1");
+          sprayCone.classList.add("spray-active"); // <-- Tambahkan baris ini
+        } else {
+          sprayCone.setAttribute("opacity", "0");
+          sprayCone.classList.remove("spray-active"); // <-- Tambahkan baris ini
+        }
+      }
+
+      // =========================================================
+      // KONTROL MODE OPERASI PLC
+      // =========================================================
+      function setPlcMode(targetMode) {
+        if (plcMode === targetMode) return;
+
+        if (targetMode === "RUN") {
+          plcMode = "RUN";
+          applyPlcModeUI("RUN");
+          testUserProgram();
+        } else {
+          plcMode = "STOP";
+          sprayOutputState = false;
+          selectedTool = "WIRE_H";
+          applyPlcModeUI("STOP");
+          updatePhysicalDisplay();
+          renderWorkspace();
+          testUserProgram();
+        }
+      }
+
+      function applyPlcModeUI(mode) {
+        const btnRun = document.getElementById("btn-plc-run");
+        const btnStop = document.getElementById("btn-plc-stop");
+        const badgeMode = document.getElementById("plc-mode-badge");
+
+        if (mode === "RUN") {
+          btnRun.className =
+            "px-2.5 py-1 bg-emerald-600 text-white rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          btnStop.className =
+            "px-2.5 py-1 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95";
+          badgeMode.className =
+            "text-[9px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-extrabold border border-emerald-300 animate-pulse";
+          badgeMode.textContent = "PLC: RUN MODE";
+        } else {
+          btnRun.className =
+            "px-2.5 py-1 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95";
+          btnStop.className =
+            "px-2.5 py-1 bg-red-600 text-white rounded-md text-[10px] font-extrabold transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          badgeMode.className =
+            "text-[9px] font-mono bg-red-100 text-red-800 px-2 py-0.5 rounded-full font-extrabold border border-red-300";
+          badgeMode.textContent = "PLC: STOP MODE";
+        }
+        selectTool(selectedTool || "WIRE_H");
+        renderWorkspace();
+      }
+
+      function onTankLevelChange(val) {
+        tankLevelPercent = parseInt(val);
+        sensLevel = tankLevelPercent > 30;
+        document.getElementById("lbl-tank-level-val").textContent =
+          tankLevelPercent + "%";
+        updatePhysicalDisplay();
+        renderWorkspace();
+      }
+
+      function toggleConveyorRun() {
+        isConveyorRunning = !isConveyorRunning;
+        const btn = document.getElementById("btn-run-conveyor");
+        const icon = document.getElementById("icon-run-conveyor");
+        const lbl = document.getElementById("lbl-run-conveyor");
+        const badge = document.getElementById("badge-sim-status");
+
+        if (isConveyorRunning) {
+          btn.className =
+            "w-full sm:w-auto px-6 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white rounded-xl font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2";
+          icon.className = "fa-solid fa-pause";
+          lbl.textContent = "Hentikan Conveyor";
+          badge.className =
+            "text-[9px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold border border-emerald-200 animate-pulse";
+          badge.textContent = "Conveyor Running";
+          animateConveyorLoop();
+        } else {
+          btn.className =
+            "w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2";
+          icon.className = "fa-solid fa-play";
+          lbl.textContent = "Jalankan Conveyor Cover Mobil";
+          badge.className =
+            "text-[9px] font-mono bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold border border-amber-200";
+          badge.textContent = "Conveyor Paused";
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+        }
+      }
+
+      // =========================================================
+      // TOOLBAR & SELEKSI TOOL LADDER
+      // =========================================================
+      function selectTool(tool) {
+        if (plcMode !== "STOP") return;
+        selectedTool = tool;
+
+        document.querySelectorAll(".tool-btn").forEach((b) => {
+          b.className =
+            "tool-btn px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-slate-700 hover:bg-indigo-50 transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+        });
+
+        const activeBtn = document.getElementById(`tool-${tool}`);
+        if (activeBtn) {
+          if (tool === "WIRE_H") {
+            activeBtn.className =
+              "tool-btn px-2.5 py-1.5 bg-sky-600 border border-sky-600 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-white transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          } else if (tool === "DELETE") {
+            activeBtn.className =
+              "tool-btn px-2.5 py-1.5 bg-red-600 border border-red-600 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-white transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          } else {
+            activeBtn.className =
+              "tool-btn px-2.5 py-1.5 bg-indigo-600 border border-indigo-600 rounded-lg text-[11px] sm:text-xs font-mono font-bold text-white transition-all flex items-center gap-1 active:scale-95 shadow-2xs";
+          }
+        }
+
+        const hintMap = {
+          NO: "Kontak NO (Normally Open)",
+          NC: "Kontak NC (Normally Closed)",
+          COIL: "Coil Output",
+          WIRE_H: "Wire Horizontal (──)",
+          WIRE_V: "Wire Vertikal (│)",
+          DELETE: "Hapus Komponen",
+        };
+
+        const hintContainer = document.getElementById("tool-status-hint");
+        if (hintContainer) {
+          hintContainer.innerHTML = `<i class="fa-solid fa-thumbtack text-sky-600 shrink-0"></i> Alat: <strong class="font-bold">${hintMap[tool] || tool}</strong>. Klik sel grid untuk memasang.`;
+        }
+      }
+
+      function deselectTool() {
+        selectTool("WIRE_H");
+      }
+
+      // =========================================================
+      // RENDER WORKSPACE GRID & KLIK SEL EDITOR
+      // =========================================================
+      function renderWorkspace() {
+        const container = document.getElementById("workspace-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        if (plcMode === "RUN") {
+          const lockBanner = document.createElement("div");
+          lockBanner.className =
+            "p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10.5px] font-bold flex items-center gap-2";
+          lockBanner.innerHTML = `<i class="fa-solid fa-lock text-amber-600 text-xs"></i> <span>Editor Terkunci (PLC RUN Mode). Ubah ke Mode STOP untuk mengedit diagram tangga.</span>`;
+          container.appendChild(lockBanner);
+        }
+
+        rungs.forEach((rung, rIdx) => {
+          const energizedGrid = evaluateRungGrid(rung);
+
+          const rungDiv = document.createElement("div");
+          rungDiv.className =
+            "bg-white p-2 rounded-xl border border-slate-300 space-y-1.5 shadow-2xs w-full overflow-hidden";
+
+          const header = document.createElement("div");
+          header.className =
+            "flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-sky-800 font-mono border-b border-slate-100 pb-1";
+          header.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="bg-sky-100 text-sky-900 px-1.5 py-0.5 rounded">Rung ${rIdx}</span>
+              <button onclick="addRowToRung(${rIdx})" class="px-2 py-0.5 bg-slate-100 hover:bg-indigo-50 border border-slate-300 text-indigo-700 rounded text-[9px] font-sans transition-all">
+                + Baris (Paralel)
+              </button>
+            </div>
+            <button onclick="deleteRung(${rIdx})" class="px-2 py-0.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 rounded text-[9px] font-sans transition-all font-bold">
+              <i class="fa-solid fa-trash text-[8px]"></i> Hapus Rung
+            </button>
+          `;
+          rungDiv.appendChild(header);
+
+          rung.rows.forEach((row, rowIdx) => {
+            const gridDiv = document.createElement("div");
+            gridDiv.className =
+              "flex items-center bg-slate-50 p-1 rounded-lg border border-slate-200 relative gap-0 w-full justify-between";
+
+            const railColor =
+              plcMode === "RUN" ? "bg-emerald-500" : "bg-slate-400";
+            const leftRail = document.createElement("div");
+            leftRail.className = `w-1 sm:w-1.5 h-11 sm:h-14 ${railColor} rounded-xs shrink-0 z-10 shadow-2xs transition-colors`;
+            gridDiv.appendChild(leftRail);
+
+            row.forEach((cell, cIdx) => {
+              const nodeLeftPowered = energizedGrid[rowIdx][cIdx];
+              const nodeRightPowered = energizedGrid[rowIdx][cIdx + 1];
+              let wireColorClass =
+                nodeLeftPowered && nodeRightPowered
+                  ? "bg-emerald-500 shadow-xs"
+                  : "bg-slate-700";
+
+              const cellBtn = document.createElement("button");
+              cellBtn.className = `flex-1 min-w-0 h-11 sm:h-14 border-r border-dashed border-slate-300 bg-white ${plcMode === "STOP" ? "hover:bg-sky-50 cursor-pointer" : "cursor-not-allowed"} flex flex-col items-center justify-center transition-all relative group overflow-hidden px-0.5`;
+              cellBtn.onclick = () => onCellClick(rIdx, rowIdx, cIdx);
+
+              const wireLine = `<div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] ${wireColorClass} z-0"></div>`;
+
+              let vWireHTML = "";
+              if (cell.vWire) {
+                const vPowered =
+                  nodeRightPowered &&
+                  rowIdx > 0 &&
+                  energizedGrid[rowIdx - 1][cIdx + 1];
+                const vColor = vPowered ? "bg-emerald-500" : "bg-indigo-600";
+                vWireHTML = `<div class="absolute right-0 top-0 bottom-1/2 w-[3px] ${vColor} z-20"></div>`;
+              }
+
+              if (cell.type === "EMPTY") {
+                cellBtn.innerHTML = `
+                  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-slate-300 border-b border-dashed border-slate-300 z-0"></div>
+                  <span class="text-slate-300 text-[9px] font-bold z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 px-0.5 rounded">+</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "WIRE_H") {
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "NO") {
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-indigo-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "0.00"}</span>
+                  <div class="flex items-center justify-center gap-1 sm:gap-2 my-0.5 z-10 bg-white px-0.5">
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                  </div>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "SENS"}</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "NC") {
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-indigo-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "0.00"}</span>
+                  <div class="relative flex items-center justify-center gap-1 sm:gap-2 my-0.5 z-10 bg-white px-0.5">
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="w-0.5 h-3 sm:h-4 bg-slate-800"></div>
+                    <div class="absolute w-3 sm:w-4 h-0.5 bg-slate-800 rotate-45"></div>
+                  </div>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "SENS"}</span>
+                  ${vWireHTML}
+                `;
+              } else if (cell.type === "COIL") {
+                const coilText = nodeLeftPowered
+                  ? "text-emerald-600 font-black"
+                  : "text-slate-800";
+                cellBtn.innerHTML = `
+                  ${wireLine}
+                  <span class="text-[7px] sm:text-[9px] font-mono font-bold text-emerald-700 leading-tight z-10 bg-white px-0.5 rounded truncate max-w-full">${cell.address || "100.00"}</span>
+                  <span class="text-[9px] sm:text-xs font-mono font-black ${coilText} my-0.5 z-10 bg-white px-0.5">-( )</span>
+                  <span class="text-[6.5px] sm:text-[8px] font-mono text-slate-600 font-bold leading-tight truncate max-w-full z-10 bg-white px-0.5">${cell.label || "SPRAY"}</span>
+                  ${vWireHTML}
+                `;
+              }
+
+              gridDiv.appendChild(cellBtn);
+            });
+
+            const rightRail = document.createElement("div");
+            rightRail.className =
+              "w-1 sm:w-1.5 h-11 sm:h-14 bg-slate-800 rounded-xs shrink-0 ml-auto z-10 shadow-2xs flex items-center justify-center relative";
+
+            if (rowIdx > 0) {
+              const delRowBtn = document.createElement("button");
+              delRowBtn.onclick = (e) => {
+                e.stopPropagation();
+                deleteRowFromRung(rIdx, rowIdx);
+              };
+              delRowBtn.className =
+                "absolute -right-2 top-0 bg-red-600 text-white rounded-full w-4 h-4 flex items-center justify-center text-[8px] z-30 hover:bg-red-700 shadow-sm";
+              delRowBtn.innerText = "×";
+              rightRail.appendChild(delRowBtn);
+            }
+
+            gridDiv.appendChild(rightRail);
+            rungDiv.appendChild(gridDiv);
+          });
+
+          container.appendChild(rungDiv);
+        });
+      }
+
+      function onCellClick(rIdx, rowIdx, cIdx) {
+        if (plcMode !== "STOP") {
+          alert(
+            "PLC sedang dalam mode RUN. Ubah ke mode STOP terlebih dahulu untuk mengedit diagram tangga!",
+          );
+          return;
+        }
+
+        const currentCell = rungs[rIdx].rows[rowIdx][cIdx];
+
+        if (selectedTool === "DELETE") {
+          rungs[rIdx].rows[rowIdx][cIdx] = {
+            type: "EMPTY",
+            address: "",
+            label: "",
+            vWire: false,
+          };
+          renderWorkspace();
+          return;
+        }
+
+        if (selectedTool === "WIRE_H") {
+          if (currentCell.type === "WIRE_H") {
+            currentCell.type = "EMPTY";
+          } else {
+            currentCell.type = "WIRE_H";
+          }
+          renderWorkspace();
+          return;
+        }
+
+        if (selectedTool === "WIRE_V") {
+          currentCell.vWire = !currentCell.vWire;
+          renderWorkspace();
+          return;
+        }
+
+        if (
+          selectedTool === "NO" ||
+          selectedTool === "NC" ||
+          selectedTool === "COIL"
+        ) {
+          pendingCellTarget = [rIdx, rowIdx, cIdx];
+          openModal(selectedTool);
+          return;
+        }
+
+        if (
+          currentCell.type === "NO" ||
+          currentCell.type === "NC" ||
+          currentCell.type === "COIL"
+        ) {
+          pendingCellTarget = [rIdx, rowIdx, cIdx];
+          openModal(currentCell.type);
+          return;
+        }
+
+        currentCell.type = "WIRE_H";
+        renderWorkspace();
+      }
+
+      function openModal(toolType) {
+        const modal = document.getElementById("modal-setting");
+        const title = document.getElementById("modal-title");
+        title.innerText = `Setting Alamat: ${toolType}`;
+
+        if (!pendingCellTarget) return;
+
+        const [rIdx, rowIdx, cIdx] = pendingCellTarget;
+        const current = rungs[rIdx].rows[rowIdx][cIdx];
+        document.getElementById("modal-custom-addr").value =
+          current.address || (toolType === "COIL" ? "100.00" : "0.00");
+        document.getElementById("modal-custom-label").value =
+          current.label || (toolType === "COIL" ? "SPRAY_GUN" : "SENS_COVER");
+
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("modal-setting").classList.add("hidden");
+        pendingCellTarget = null;
+      }
+
+      function applyPreset(addr, label) {
+        document.getElementById("modal-custom-addr").value = addr;
+        document.getElementById("modal-custom-label").value = label;
+      }
+
+      function saveModalSetting() {
+        if (!pendingCellTarget) return;
+
+        const addr = document.getElementById("modal-custom-addr").value.trim();
+        const label = document
+          .getElementById("modal-custom-label")
+          .value.trim();
+
+        const [rIdx, rowIdx, cIdx] = pendingCellTarget;
+        const targetCell = rungs[rIdx].rows[rowIdx][cIdx];
+
+        targetCell.type =
+          selectedTool &&
+          (selectedTool === "NO" ||
+            selectedTool === "NC" ||
+            selectedTool === "COIL")
+            ? selectedTool
+            : targetCell.type !== "EMPTY"
+              ? targetCell.type
+              : "NO";
+        targetCell.address = addr || "0.00";
+        targetCell.label = label || "SYMBOL";
+
+        closeModal();
+        renderWorkspace();
+      }
+
+      function addRung() {
+        if (plcMode !== "STOP") return;
+        rungs.push({
+          id: Date.now(),
+          rows: [
+            Array.from({ length: NUM_COLS }, () => ({
+              type: "EMPTY",
+              address: "",
+              label: "",
+              vWire: false,
+            })),
+          ],
+        });
+        renderWorkspace();
+      }
+
+      function deleteRung(rIdx) {
+        if (plcMode !== "STOP") return;
+        if (rungs.length <= 1) {
+          alert("Minimal harus ada 1 Rung pada workspace!");
+          return;
+        }
+        rungs.splice(rIdx, 1);
+        renderWorkspace();
+      }
+
+      function addRowToRung(rIdx) {
+        if (plcMode !== "STOP") return;
+        rungs[rIdx].rows.push(
+          Array.from({ length: NUM_COLS }, () => ({
+            type: "EMPTY",
+            address: "",
+            label: "",
+            vWire: false,
+          })),
+        );
+        renderWorkspace();
+      }
+
+      function deleteRowFromRung(rIdx, rowIdx) {
+        if (plcMode !== "STOP") return;
+        if (rungs[rIdx].rows.length <= 1) return;
+        rungs[rIdx].rows.splice(rowIdx, 1);
+        renderWorkspace();
+      }
+
+      function resetWorkspace() {
+        if (plcMode !== "STOP") return;
+        rungs = [
+          {
+            id: Date.now(),
+            rows: [
+              Array.from({ length: NUM_COLS }, () => ({
+                type: "EMPTY",
+                address: "",
+                label: "",
+                vWire: false,
+              })),
+            ],
+          },
+        ];
+        renderWorkspace();
+      }
+
+      // =========================================================
+      // DOKTER EVALUASI SCAN LOGIC PLC (PEMERIKSAAN NO / NC)
+      // =========================================================
+      function testUserProgram() {
+        let hasCoverNO = false;
+        let hasCoverNC = false;
+        let hasLevelNO = false;
+        let hasCoil = false;
+
+        rungs.forEach((rung) => {
+          rung.rows.forEach((row) => {
+            row.forEach((cell) => {
+              const addr = (cell.address || "").trim();
+              const lbl = (cell.label || "").toUpperCase();
+
+              if (
+                cell.type === "NO" &&
+                (addr === "0.00" || lbl.includes("COVER"))
+              )
+                hasCoverNO = true;
+              if (
+                cell.type === "NC" &&
+                (addr === "0.00" || lbl.includes("COVER"))
+              )
+                hasCoverNC = true;
+              if (
+                cell.type === "NO" &&
+                (addr === "0.01" || lbl.includes("LEVEL"))
+              )
+                hasLevelNO = true;
+              if (
+                cell.type === "COIL" &&
+                (addr === "100.00" || lbl.includes("SPRAY"))
+              )
+                hasCoil = true;
+            });
+          });
+        });
+
+        const resBox = document.getElementById("user-test-result");
+        if (!resBox) return;
+
+        if (plcMode !== "RUN") {
+          resBox.className =
+            "p-2.5 rounded-xl bg-amber-950 text-amber-300 font-mono text-[10px] sm:text-[11px] border border-amber-800 flex items-center gap-2";
+          resBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 text-xs shrink-0"></i> <span>PLC STOP MODE: Tekan tombol RUN untuk mulai mengunggah dan mengeksekusi instruksi ladder.</span>`;
+        } else if (hasCoverNC) {
+          resBox.className =
+            "p-2.5 rounded-xl bg-rose-950 text-rose-300 font-mono text-[10px] sm:text-[11px] border border-rose-800 flex items-center gap-2";
+          resBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 text-xs shrink-0"></i> <span>SALAH JENIS KONTAK (NC DETECTED): Anda menggunakan kontak NC pada SENS_COVER (0.00). Akibatnya, spray menyemprot saat TIDAK ada mobil dan justru MATI saat mobil melintas! Ubah menjadi Kontak NO.</span>`;
+        } else if (hasCoverNO && !hasLevelNO && hasCoil) {
+          resBox.className =
+            "p-2.5 rounded-xl bg-amber-950 text-amber-300 font-mono text-[10px] sm:text-[11px] border border-amber-800 flex items-center gap-2";
+          resBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 text-xs shrink-0"></i> <span>ANALISIS BAHAYA (MISSING INTERLOCK): Rangkaian hanya memiliki Sensor Cover (0.00). Jika volume tangki cat &le; 30%, alat penyemprot tetap menyala (Dry-Run Fault)! Masukkan Kontak NO 0.01 (SENS_LEVEL) secara seri.</span>`;
+        } else if (!hasCoverNO || !hasCoil) {
+          resBox.className =
+            "p-2.5 rounded-xl bg-red-950 text-red-300 font-mono text-[10px] sm:text-[11px] border border-red-800 flex items-center gap-2";
+          resBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400 text-xs shrink-0"></i> <span>RANGKAIAN TERPUTUS: Kontak NO SENS_COVER (0.00) dan Coil SPRAY_GUN (100.00) wajib terpasang dan terhubung kawat horizontal.</span>`;
+        } else if (hasCoverNO && hasLevelNO && hasCoil) {
+          resBox.className =
+            "p-2.5 rounded-xl bg-emerald-950 text-emerald-300 font-mono text-[10px] sm:text-[11px] border border-emerald-800 flex items-center gap-2";
+          resBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-xs shrink-0"></i> <span>LOGIKA TER-SINKRONISASI PERFECT: Interlock seri NO 0.00 dan NO 0.01 aktif. SPRAY_GUN 100.00 hanya akan aktif menyemprot jika cover mobil terdeteksi DAN volume tangki cat &gt; 30%.</span>`;
+        }
+      }
+
+      window.onload = () => {
+        selectTool("WIRE_H");
+        renderWorkspace();
+        updatePhysicalDisplay();
+      };
+    </script>
+  </body>
+</html>
